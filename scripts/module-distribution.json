@@ -1,0 +1,256 @@
+{
+  "schema_version": "cochem.module-distribution/1",
+  "modules": {
+    "bench": {
+      "repository": "ProfJJK-CoChem/CoChem-BENCH",
+      "revision": "b903ca63713deba093edce57afd9ffd94d1e9564",
+      "distribution": "cochem-bench",
+      "adapter": "bench_provider",
+      "entry_point": "cochem_bench.provider:bench_provider",
+      "adapter_requirements": [
+        "numpy>=1.24",
+        "scipy>=1.11",
+        "pydantic>=2.4"
+      ],
+      "operations": [
+        "cbs_extrapolate",
+        "relative_energies",
+        "parse_orca_energy",
+        "audit_diagnostics"
+      ]
+    },
+    "cure": {
+      "repository": "ProfJJK-CoChem/CoChem-CURE",
+      "revision": "7432611286dc6e5e3e9159e55da5900c1ad36fc1",
+      "distribution": "cochem-cure",
+      "adapter": "cure_provider",
+      "entry_point": "cochem_cure.provider:cure_provider",
+      "adapter_requirements": [],
+      "operations": [
+        "list_courses",
+        "get_course_profile",
+        "get_course_pathway",
+        "get_course_milestones",
+        "validate_course_id"
+      ]
+    },
+    "ehs": {
+      "repository": "ProfJJK-CoChem/CoChem-EHS",
+      "revision": "f29a7081a59c6c440b9726b23d85f499f63d4689",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "eval": {
+      "repository": "ProfJJK-CoChem/CoChem-EVAL",
+      "revision": "65affdb30cf4cb4c5163193ff84c4fc28ea94e32",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "geom": {
+      "repository": "ProfJJK-CoChem/CoChem-GEOM",
+      "revision": "9935c513a455ab1f3f9615162bc1671626ff15ce",
+      "distribution": "CoChem-GEOM",
+      "adapter": "geom_provider",
+      "entry_point": "cochem_geom.provider:geom_provider",
+      "adapter_requirements": [
+        "numpy>=1.24",
+        "scipy>=1.11",
+        "pydantic>=2.4"
+      ],
+      "operations": [
+        "parse_pickett",
+        "fit_kraitchman_rs",
+        "fit_weighted_r0",
+        "optimize_ccsd",
+        "compare_structures"
+      ]
+    },
+    "kinetic": {
+      "repository": "ProfJJK-CoChem/CoChem-KINETIC",
+      "revision": "f872d7d35e9dd4b7035013b2233619bc4b184ad3",
+      "distribution": "cochem-kinetic",
+      "adapter": "kinetic_provider",
+      "entry_point": "cochem_kinetic.provider:kinetic_provider",
+      "adapter_requirements": [
+        "numpy>=1.20.0",
+        "scipy>=1.7.0",
+        "h5py>=3.0.0"
+      ],
+      "operations": [
+        "rxn_profile",
+        "validate_stoichiometry",
+        "eyring_rate",
+        "rrkm_rate",
+        "thermochemistry"
+      ]
+    },
+    "labs": {
+      "repository": "ProfJJK-CoChem/CoChem-LABS",
+      "revision": "d4defc3d5836019f983760cc62a551f4a7580376",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "lumos": {
+      "repository": "ProfJJK-CoChem/CoChem-LUMOS",
+      "revision": "78485a410e96d6c4ab58c29494ebea4adfdf8564",
+      "distribution": "cochem-lumos",
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "mage": {
+      "repository": "ProfJJK-CoChem/CoChem-MAGE",
+      "revision": "8df1836fc961846b5b7218882bf51b678cec594f",
+      "distribution": "cochem-mage",
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": [],
+      "install_blocker": "Upstream wheel build fails: setuptools discovers multiple top-level packages (data, output, notebooks) without an explicit package layout. Fix upstream packaging and review a new commit before installation."
+    },
+    "node": {
+      "repository": "ProfJJK-CoChem/CoChem-NODE",
+      "revision": "38f1839ea019d96793da0cfc1375add353429163",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "oracle": {
+      "repository": "ProfJJK-CoChem/CoChem-ORACLE",
+      "revision": "4922176cad1083830a74d4e925f4697801da74e6",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "orb": {
+      "repository": "ProfJJK-CoChem/CoChem-ORB",
+      "revision": "f3d885eb63bb4be5fbf29d21fa99c29818ced65b",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "play": {
+      "repository": "ProfJJK-CoChem/CoChem-PLAY",
+      "revision": "f8853557843362c47f1c2fa58dc46744c1e2bdba",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "pulse": {
+      "repository": "ProfJJK-CoChem/CoChem-PULSE",
+      "revision": "0a8a0d79cb85c29efa89e2197afbc20f9fe864dd",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "scan": {
+      "repository": "ProfJJK-CoChem/CoChem-SCAN",
+      "revision": "4f1cfd7b4619cd6258651e7588d84954c5c18523",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "scribe": {
+      "repository": "ProfJJK-CoChem/CoChem-SCRIBE",
+      "revision": "9b75722d0a5246c3ef94a26787ffebb2ef1cf9f7",
+      "distribution": "cochem-scribe",
+      "adapter": "scribe_provider",
+      "entry_point": "cochem_scribe.provider:scribe_provider",
+      "adapter_requirements": [],
+      "operations": [
+        "render_geom_comparison",
+        "render_kinetic_rxn_profile",
+        "verify_source_register",
+        "audit_farir_exclusion"
+      ]
+    },
+    "seed": {
+      "repository": "ProfJJK-CoChem/CoChem-SEED",
+      "revision": "aa7179bf8c3e190f11e3d07b403eba37433f46ff",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "shift": {
+      "repository": "ProfJJK-CoChem/CoChem-SHIFT",
+      "revision": "e514a7369acc6afe17640cd44ed311102c8c8aa7",
+      "distribution": null,
+      "adapter": null,
+      "adapter_requirements": [],
+      "operations": []
+    },
+    "spyfy": {
+      "repository": "ProfJJK-CoChem/CoChem-SPYFY",
+      "revision": "4372dbf448471d8bc7b51feb0bbf7d7a53f400d5",
+      "distribution": "CoChem-SPYFY",
+      "adapter": "spyfy_provider",
+      "entry_point": "cochem_spyfy.module_provider:spyfy_provider",
+      "adapter_requirements": [],
+      "operations": [
+        "predict_spectrum",
+        "fit_pickett",
+        "parse_pickett",
+        "audit_fit",
+        "plan_surf_scan",
+        "ingest_surf_run"
+      ]
+    },
+    "topos": {
+      "repository": "ProfJJK-CoChem/CoChem-TOPOS",
+      "revision": "1e3c6ccaeb5d2daf942b7105481c59b7ef82f159",
+      "distribution": "cochem-topos",
+      "adapter": "topos_provider",
+      "entry_point": "topos.base_provider:provider",
+      "adapter_requirements": [
+        "ase==3.29.0",
+        "networkx==3.7"
+      ],
+      "operations": [
+        "geometry_analysis",
+        "energy",
+        "gradient",
+        "optimize",
+        "search",
+        "frequency",
+        "thermochemistry",
+        "association",
+        "matrix"
+      ],
+      "science_base_version": "1.1.0",
+      "science_base_revision": "388088281b8c23951f191edb88f3e865eaa8146d"
+    },
+    "torq": {
+      "repository": "ProfJJK-CoChem/CoChem-TORQ",
+      "revision": "f4c1000f2ad82d9403e85db50463ea06c8b42361",
+      "distribution": "CoChem-TORQ",
+      "adapter": "torq_provider",
+      "entry_point": "cochem_torq.ecosystem:module_provider",
+      "adapter_requirements": [
+        "mendeleev>=1.2,<2",
+        "pyscf==2.14.0",
+        "geometric==1.1.1",
+        "dftd4==3.7.0",
+        "tomli>=2,<3"
+      ],
+      "operations": [
+        "geometry_analysis",
+        "research_scan",
+        "wiberg_lowdin",
+        "nbo_analysis",
+        "wiberg_nao"
+      ]
+    }
+  }
+}

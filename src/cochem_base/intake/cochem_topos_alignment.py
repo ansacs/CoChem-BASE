@@ -1,0 +1,1013 @@
+#!/usr/bin/env python3
+"""CoChem-TOPOS Alignment Engine: Authentic Molecular Topology & Spectroscopic Alignment.
+
+Module: intake/cochem_topos_alignment.py
+
+Provides:
+- Exact Center of Mass (COM) translation with ghost atom (BSSE / Counterpoise) protections.
+- Inertia Tensor construction, diagonalization (Ia <= Ib <= Ic), and top classification.
+- CODATA 2022/2026 conversion to rotational spectroscopic constants (A, B, C in MHz, GHz, cm^-1).
+- Inertial defect Delta and Ray's asymmetry parameter kappa computation.
+- Mass-weighted Eckart frame alignment ensuring translational and rotational Eckart conditions.
+- Idempotent vibrational projector P_vib construction (Tr = 3N - 6 or 3N - 5) and Hessian projection.
+- High-level topology standardization pipeline with Pydantic serialization models.
+
+Authoritative Standards:
+- D:\\__CoChem\\GitHub-Repo\\CoChem-BASE\\Method_Matrix.md
+- D:\\__CoChem\\GitHub-Repo\\CoChem-BASE\\CoChem_User_Manual.md
+- NIST CODATA 2022 / 2026 Fundamental Physical Constants
+"""
+
+from __future__ import annotations
+
+import logging
+import math
+from typing import Any, Optional, Sequence, Tuple
+
+import numpy as np
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
+
+try:
+    from cochem_topos.topology import AtomModel
+except ImportError:
+    AtomModel = None  # type: ignore
+
+logger = logging.getLogger("CoChem-ToposAlignment")
+
+
+# ==============================================================================
+# NIST CODATA 2022 / 2026 Fundamental Physical Constants & Conversion Factors
+# ==============================================================================
+
+from cochem_base.core import cochem_constants as _constants
+
+PLANCK_H: float = _constants.PLANCK_CONSTANT_J_S
+SPEED_OF_LIGHT_C: float = _constants.SPEED_OF_LIGHT_M_S
+ATOMIC_MASS_UNIT_U: float = _constants.ATOMIC_MASS_UNIT_KG
+ANGSTROM_TO_M: float = _constants.ANGSTROM_TO_METER
+
+FACTOR_MHZ: float = _constants.C_ROT_MHZ_U_ANG2
+FACTOR_HZ: float = FACTOR_MHZ * 1.0e6
+FACTOR_GHZ: float = FACTOR_HZ / 1.0e9
+FACTOR_CM1: float = FACTOR_HZ / (SPEED_OF_LIGHT_C * 100.0)
+
+
+# ==============================================================================
+# Ghost Atom & Atomic Weight Resolution Helpers
+# ==============================================================================
+
+def is_ghost_symbol(symbol: str) -> bool:
+    """Checks whether an atomic element symbol represents a ghost atom.
+    
+    Ghost atoms (e.g., 'Gh', 'gh', 'GhO', 'Gh_C', 'X', 'x_N', 'Bq') possess
+    strictly 0.0 mass to avoid shifting the Center of Mass during BSSE counterpoise
+    calculations. Chemical elements like Xenon ('Xe', 'xe') are NOT ghost atoms.
+    
+    Parameters
+    ----------
+    symbol : str
+        Elemental or ghost atom symbol.
+        
+    Returns
+    -------
+    bool
+        True if symbol indicates a ghost atom, False otherwise.
+    """
+    if not symbol or not isinstance(symbol, str):
+        return False
+    clean = symbol.strip().lower()
+    if clean.startswith("gh") or clean.startswith("bq") or clean == "bq":
+        return True
+    if clean == "x" or clean.startswith("x_") or clean.startswith("x-") or clean.startswith("x:"):
+        return True
+    if clean.startswith("x") and not clean.startswith("xe"):
+        return True
+    return False
+
+
+def get_physical_mass(symbol: str) -> float:
+    """Resolve an exact assigned/principal nuclear mass; ghost centers have zero mass."""
+    if not isinstance(symbol, str) or not symbol.strip():
+        raise ValueError("[MISSING DATA] Atomic symbol cannot be empty.")
+    clean = symbol.strip()
+    if is_ghost_symbol(clean):
+        return 0.0
+    from cochem_base.physics.isotopes import get_isotope_mass
+    return get_isotope_mass(clean)
+
+
+def resolve_atomic_masses(
+    coords: np.ndarray,
+    masses: Optional[Sequence[float] | np.ndarray] = None,
+    symbols: Optional[Sequence[str]] = None,
+) -> np.ndarray:
+    """Resolves and validates atomic masses array matching given coordinates.
+    
+    Parameters
+    ----------
+    coords : np.ndarray
+        Array of Cartesian coordinates of shape (N, 3).
+    masses : Sequence[float] | np.ndarray, optional
+        Pre-computed atomic masses.
+    symbols : Sequence[str], optional
+        Sequence of element symbols corresponding to each coordinate.
+        
+    Returns
+    -------
+    np.ndarray
+        1D float64 array of atomic masses of shape (N,).
+        
+    Raises
+    ------
+    ValueError
+        If dimensions mismatch, negative masses exist, or total non-ghost mass is <= 0.
+    """
+    coords_arr = np.asarray(coords, dtype=np.float64)
+    n_atoms = len(coords_arr)
+    
+    if masses is not None:
+        masses_arr = np.asarray(masses, dtype=np.float64)
+        if masses_arr.shape != (n_atoms,):
+            raise ValueError(
+                f"[DIMENSION MISMATCH] Coordinate count ({n_atoms}) does not match masses shape {masses_arr.shape}."
+            )
+        if np.any(masses_arr < 0.0):
+            raise ValueError("[PHYSICAL ERROR] Atomic masses must be non-negative positive values.")
+        total_mass = float(np.sum(masses_arr))
+        if total_mass <= 0.0:
+            raise ValueError("[PHYSICAL ERROR] Total non-ghost molecular mass must be strictly positive.")
+        return masses_arr
+        
+    if symbols is not None:
+        if len(symbols) != n_atoms:
+            raise ValueError(
+                f"[DIMENSION MISMATCH] Coordinate count ({n_atoms}) does not match symbols count ({len(symbols)})."
+            )
+        masses_list = [get_physical_mass(s) for s in symbols]
+        masses_arr = np.array(masses_list, dtype=np.float64)
+        total_mass = float(np.sum(masses_arr))
+        if total_mass <= 0.0:
+            raise ValueError("[PHYSICAL ERROR] Total non-ghost molecular mass must be strictly positive.")
+        return masses_arr
+        
+    raise ValueError("[MISSING DATA] Either 'masses' or 'symbols' must be provided to determine molecular mass.")
+
+
+# ==============================================================================
+# 1. Center of Mass Translation Engine
+# ==============================================================================
+
+def compute_center_of_mass(
+    coords: np.ndarray,
+    masses: Optional[Sequence[float] | np.ndarray] = None,
+    symbols: Optional[Sequence[str]] = None,
+) -> np.ndarray:
+    """Computes the mass-weighted Center of Mass (COM) vector for a molecular system.
+    
+    Ghost atoms (mass = 0.0) are completely excluded from the mass weighting.
+    
+    Parameters
+    ----------
+    coords : np.ndarray
+        Array of shape (N, 3) representing Cartesian coordinates in Angstroms.
+    masses : Sequence[float] | np.ndarray, optional
+        1D array of atomic masses in amu.
+    symbols : Sequence[str], optional
+        Sequence of atomic symbols.
+        
+    Returns
+    -------
+    np.ndarray
+        1D float64 array of shape (3,) representing the Center of Mass vector.
+    """
+    coords_arr = np.asarray(coords, dtype=np.float64)
+    if coords_arr.ndim != 2 or coords_arr.shape[1] != 3:
+        raise ValueError(f"[INVALID SHAPE] Expected coordinates shape (N, 3), got {coords_arr.shape}.")
+        
+    masses_arr = resolve_atomic_masses(coords_arr, masses=masses, symbols=symbols)
+    total_mass = np.sum(masses_arr)
+    
+    com = np.sum(coords_arr * masses_arr[:, np.newaxis], axis=0) / total_mass
+    return com
+
+
+def translate_to_center_of_mass(
+    coords: np.ndarray,
+    masses: Optional[Sequence[float] | np.ndarray] = None,
+    symbols: Optional[Sequence[str]] = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Translates molecular coordinates such that the Center of Mass is at (0, 0, 0).
+    
+    All atoms (including ghost atoms) undergo the identical translational shift.
+    
+    Parameters
+    ----------
+    coords : np.ndarray
+        Array of shape (N, 3) representing Cartesian coordinates.
+    masses : Sequence[float] | np.ndarray, optional
+        Atomic masses in amu.
+    symbols : Sequence[str], optional
+        Atomic element symbols.
+        
+    Returns
+    -------
+    tuple[np.ndarray, np.ndarray]
+        A tuple of (translated_coords, shift_vector) where shift_vector = -COM.
+    """
+    coords_arr = np.asarray(coords, dtype=np.float64)
+    masses_arr = resolve_atomic_masses(coords_arr, masses=masses, symbols=symbols)
+    total_mass = np.sum(masses_arr)
+
+    com = compute_center_of_mass(coords_arr, masses=masses_arr)
+    shift_vec = -com
+    translated_coords = coords_arr + shift_vec
+
+    # Iterative refinement to eliminate residual floating point precision drift
+    residual = np.sum(masses_arr[:, np.newaxis] * translated_coords, axis=0) / total_mass
+    if np.any(np.abs(residual) > 0.0):
+        translated_coords = translated_coords - residual
+        shift_vec = shift_vec - residual
+
+    return translated_coords, shift_vec
+
+
+
+class CenterOfMassTranslator:
+    """High-level object-oriented interface for Center of Mass computations."""
+    
+    @staticmethod
+    def compute_center_of_mass(
+        coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+    ) -> np.ndarray:
+        """Computes the mass-weighted Center of Mass vector (3,)."""
+        return compute_center_of_mass(coords, masses=masses, symbols=symbols)
+
+    @staticmethod
+    def translate(
+        coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Translates coordinates such that COM is at origin (0, 0, 0)."""
+        return translate_to_center_of_mass(coords, masses=masses, symbols=symbols)
+
+
+# ==============================================================================
+# 2. Moment of Inertia Tensor & Spectroscopic Top Engine
+# ==============================================================================
+
+class InertiaTensorResult(BaseModel):
+    """Pydantic model containing detailed principal moment of inertia results."""
+    model_config = ConfigDict(arbitrary_types_allowed=True, extra="ignore")
+
+    eigenvalues_amu_angstrom2: Tuple[float, float, float] = Field(
+        ..., description="Sorted principal moments of inertia Ia <= Ib <= Ic in amu * Angstrom^2"
+    )
+    rotational_constants_mhz: Tuple[float, float, float] = Field(
+        ..., description="Rotational constants (A, B, C) in MHz"
+    )
+    rotational_constants_ghz: Tuple[float, float, float] = Field(
+        ..., description="Rotational constants (A, B, C) in GHz"
+    )
+    rotational_constants_cm1: Tuple[float, float, float] = Field(
+        ..., description="Rotational constants (A, B, C) in cm^-1"
+    )
+    inertial_defect: float = Field(
+        ..., description="Inertial defect Delta = Ic - Ia - Ib in amu * Angstrom^2"
+    )
+    rays_kappa: float = Field(
+        ..., description="Ray's asymmetry parameter kappa in [-1.0, 1.0]"
+    )
+    planar_moments: Tuple[float, float, float] = Field(
+        ..., description="Planar moments of inertia (Pa, Pb, Pc) in amu * Angstrom^2"
+    )
+    top_type: str = Field(
+        ..., description="Rotor classification: asymmetric_top, oblate_symmetric_top, prolate_symmetric_top, spherical_top, linear"
+    )
+    rotation_matrix: Any = Field(
+        ..., description="Right-handed 3x3 rotation matrix V diagonalizing inertia tensor with det = +1.0"
+    )
+    aligned_coords: Any = Field(
+        ..., description="Cartesian coordinates aligned to principal axes (N, 3)"
+    )
+    inertia_tensor: Optional[Any] = Field(
+        None, description="Initial 3x3 moment of inertia tensor before diagonalization"
+    )
+
+    @field_serializer("rotation_matrix", "aligned_coords", "inertia_tensor", check_fields=False)
+    def _serialize_numpy(self, val: Any) -> Any:
+        if isinstance(val, np.ndarray):
+            return val.tolist()
+        return val
+
+
+class MomentOfInertiaEngine:
+    """Moment of Inertia Tensor Construction, Diagonalization, and Rotor Classification."""
+    
+    @staticmethod
+    def compute_moment_of_inertia_tensor(coords: np.ndarray, masses: np.ndarray) -> np.ndarray:
+        """Constructs the symmetric 3x3 Moment of Inertia tensor in amu * Angstrom^2.
+        
+        I_xx = sum(m_i * (y_i^2 + z_i^2))
+        I_xy = -sum(m_i * x_i * y_i)
+        
+        Parameters
+        ----------
+        coords : np.ndarray
+            COM-centered coordinates of shape (N, 3).
+        masses : np.ndarray
+            Atomic masses of shape (N,).
+            
+        Returns
+        -------
+        np.ndarray
+            Symmetric 3x3 float64 moment of inertia tensor.
+        """
+        coords_arr = np.asarray(coords, dtype=np.float64)
+        masses_arr = np.asarray(masses, dtype=np.float64)
+        
+        if coords_arr.ndim != 2 or coords_arr.shape[1] != 3:
+            raise ValueError(f"[INVALID SHAPE] Coordinates must have shape (N, 3), got {coords_arr.shape}.")
+        if masses_arr.shape != (len(coords_arr),):
+            raise ValueError(
+                f"[DIMENSION MISMATCH] Masses length ({len(masses_arr)}) != atom count ({len(coords_arr)})."
+            )
+            
+        x = coords_arr[:, 0]
+        y = coords_arr[:, 1]
+        z = coords_arr[:, 2]
+        
+        Ixx = np.sum(masses_arr * (y**2 + z**2))
+        Iyy = np.sum(masses_arr * (x**2 + z**2))
+        Izz = np.sum(masses_arr * (x**2 + y**2))
+        Ixy = -np.sum(masses_arr * x * y)
+        Ixz = -np.sum(masses_arr * x * z)
+        Iyz = -np.sum(masses_arr * y * z)
+        
+        tensor = np.array([
+            [Ixx, Ixy, Ixz],
+            [Ixy, Iyy, Iyz],
+            [Ixz, Iyz, Izz],
+        ], dtype=np.float64)
+        return tensor
+
+    @staticmethod
+    def diagonalize_inertia_tensor(inertia_tensor: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Diagonalizes 3x3 inertia tensor to yield sorted eigenvalues Ia <= Ib <= Ic and right-handed V.
+        
+        Parameters
+        ----------
+        inertia_tensor : np.ndarray
+            Symmetric 3x3 inertia tensor.
+            
+        Returns
+        -------
+        tuple[np.ndarray, np.ndarray]
+            (eigenvalues, V) where eigenvalues has shape (3,) and V has shape (3, 3) with det(V) = +1.0.
+        """
+        tensor = np.asarray(inertia_tensor, dtype=np.float64)
+        if tensor.shape != (3, 3):
+            raise ValueError(f"[INVALID SHAPE] Inertia tensor must be (3, 3), got {tensor.shape}.")
+            
+        eigvals, V = np.linalg.eigh(tensor)
+        
+        # Sort explicitly in ascending order
+        idx = np.argsort(eigvals)
+        eigvals = eigvals[idx]
+        V = V[:, idx]
+        
+        # Enforce right-handed coordinate frame: if det(V) < 0, negate the third column
+        det_v = np.linalg.det(V)
+        if det_v < 0.0:
+            V[:, 2] = -V[:, 2]
+            
+        return eigvals, V
+
+    def align_to_principal_axes(
+        self,
+        coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+    ) -> InertiaTensorResult:
+        """Translates to COM, diagonalizes inertia tensor, and derives spectroscopic rotor parameters.
+        
+        Parameters
+        ----------
+        coords : np.ndarray
+            Array of shape (N, 3) with Cartesian coordinates.
+        masses : Sequence[float] | np.ndarray, optional
+            Atomic masses.
+        symbols : Sequence[str], optional
+            Atomic symbols.
+            
+        Returns
+        -------
+        InertiaTensorResult
+            Structured result containing aligned coordinates, principal moments, rotational constants, and rotor type.
+        """
+        coords_arr = np.asarray(coords, dtype=np.float64)
+        masses_arr = resolve_atomic_masses(coords_arr, masses=masses, symbols=symbols)
+        
+        coords_com, _ = translate_to_center_of_mass(coords_arr, masses=masses_arr)
+        I_tensor = self.compute_moment_of_inertia_tensor(coords_com, masses_arr)
+        eigvals, V = self.diagonalize_inertia_tensor(I_tensor)
+        
+        Ia, Ib, Ic = float(eigvals[0]), float(eigvals[1]), float(eigvals[2])
+        
+        # Aligned coordinates in principal axis frame
+        aligned_coords = coords_com @ V
+        
+        # Calculate rotational constants A, B, C
+        if Ia < 1e-8:
+            A_mhz = float("inf")
+            A_ghz = float("inf")
+            A_cm1 = float("inf")
+        else:
+            A_mhz = FACTOR_MHZ / Ia
+            A_ghz = FACTOR_GHZ / Ia
+            A_cm1 = FACTOR_CM1 / Ia
+            
+        if Ib < 1e-8:
+            B_mhz = float("inf")
+            B_ghz = float("inf")
+            B_cm1 = float("inf")
+        else:
+            B_mhz = FACTOR_MHZ / Ib
+            B_ghz = FACTOR_GHZ / Ib
+            B_cm1 = FACTOR_CM1 / Ib
+            
+        if Ic < 1e-8:
+            C_mhz = float("inf")
+            C_ghz = float("inf")
+            C_cm1 = float("inf")
+        else:
+            C_mhz = FACTOR_MHZ / Ic
+            C_ghz = FACTOR_GHZ / Ic
+            C_cm1 = FACTOR_CM1 / Ic
+            
+        rot_mhz = (A_mhz, B_mhz, C_mhz)
+        rot_ghz = (A_ghz, B_ghz, C_ghz)
+        rot_cm1 = (A_cm1, B_cm1, C_cm1)
+        
+        # Inertial defect: Delta = Ic - Ia - Ib
+        inertial_defect = float(Ic - Ia - Ib)
+        
+        # Planar moments: Pa = (-Ia + Ib + Ic)/2, Pb = (Ia - Ib + Ic)/2, Pc = (Ia + Ib - Ic)/2
+        Pa = float((-Ia + Ib + Ic) / 2.0)
+        Pb = float((Ia - Ib + Ic) / 2.0)
+        Pc = float((Ia + Ib - Ic) / 2.0)
+        planar_moments = (Pa, Pb, Pc)
+        
+        # Rotor classification
+        # Linear: Ia < 1e-8 or Ia/Ib < 1e-4
+        if Ia < 1e-8 or (Ib > 1e-8 and (Ia / Ib) < 1e-4):
+            top_type = "linear"
+            rays_kappa = -1.0
+        elif Ib > 1e-8 and (abs(Ia - Ib) / Ib < 1e-3) and (abs(Ib - Ic) / Ic < 1e-3):
+            top_type = "spherical_top"
+            rays_kappa = 0.0
+        elif Ib > 1e-8 and (abs(Ia - Ib) / Ib < 1e-3) and ((Ic - Ib) / Ib >= 1e-3):
+            top_type = "oblate_symmetric_top"
+            rays_kappa = (2.0 * B_mhz - A_mhz - C_mhz) / (A_mhz - C_mhz) if (A_mhz - C_mhz) != 0 else 1.0
+        elif Ic > 1e-8 and (abs(Ib - Ic) / Ic < 1e-3) and ((Ib - Ia) / Ib >= 1e-3):
+            top_type = "prolate_symmetric_top"
+            rays_kappa = (2.0 * B_mhz - A_mhz - C_mhz) / (A_mhz - C_mhz) if (A_mhz - C_mhz) != 0 else -1.0
+        else:
+            top_type = "asymmetric_top"
+            if math.isinf(A_mhz) or abs(A_mhz - C_mhz) < 1e-12:
+                rays_kappa = -1.0 if math.isinf(A_mhz) else 0.0
+            else:
+                rays_kappa = float((2.0 * B_mhz - A_mhz - C_mhz) / (A_mhz - C_mhz))
+                
+        return InertiaTensorResult(
+            eigenvalues_amu_angstrom2=(Ia, Ib, Ic),
+            rotational_constants_mhz=rot_mhz,
+            rotational_constants_ghz=rot_ghz,
+            rotational_constants_cm1=rot_cm1,
+            inertial_defect=inertial_defect,
+            rays_kappa=rays_kappa,
+            planar_moments=planar_moments,
+            top_type=top_type,
+            rotation_matrix=V,
+            aligned_coords=aligned_coords,
+            inertia_tensor=I_tensor,
+        )
+
+
+# ==============================================================================
+# 3. Eckart Frame Aligner Engine
+# ==============================================================================
+
+class EckartAlignmentResult(BaseModel):
+    """Pydantic model containing mass-weighted Eckart frame alignment results."""
+    model_config = ConfigDict(arbitrary_types_allowed=True, extra="ignore")
+
+    aligned_coords: Any = Field(
+        ..., description="Target coordinates transformed into reference Eckart frame (N, 3)"
+    )
+    rotation_matrix: Any = Field(
+        ..., description="Proper rotation matrix U (3, 3) with det(U) = +1.0"
+    )
+    rmsd: float = Field(
+        ..., description="Mass-weighted Root Mean Square Deviation relative to reference"
+    )
+    residual_rotational_norm: float = Field(
+        ..., description="Residual torque norm of rotational Eckart condition sum(m_i * (r_i^0 x r'_i))"
+    )
+    translational_residual_norm: float = Field(
+        ..., description="Residual norm of translational Eckart condition sum(m_i * r'_i) / M"
+    )
+
+    @field_serializer("aligned_coords", "rotation_matrix", check_fields=False)
+    def _serialize_numpy(self, val: Any) -> Any:
+        if isinstance(val, np.ndarray):
+            return val.tolist()
+        return val
+
+
+class EckartFrameAligner:
+    """Mass-weighted Eckart Frame Aligner satisfying translational and rotational Eckart conditions."""
+    
+    @staticmethod
+    def align(
+        target_coords: np.ndarray,
+        ref_coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+        tolerance: float = 1e-12,
+    ) -> EckartAlignmentResult:
+        """Aligns target coordinates to reference coordinates in mass-weighted Eckart frame.
+        
+        Solves the Kabsch / Eckart problem:
+            min_U sum(m_i * || target_com_i @ U - ref_com_i ||^2)
+        subject to U in SO(3) (det(U) = +1.0).
+        
+        Parameters
+        ----------
+        target_coords : np.ndarray
+            Target Cartesian coordinates (N, 3).
+        ref_coords : np.ndarray
+            Reference Cartesian coordinates (N, 3).
+        masses : Sequence[float] | np.ndarray, optional
+            Atomic masses (N,).
+        symbols : Sequence[str], optional
+            Atomic symbols (N,).
+        tolerance : float, default 1e-12
+            Convergence tolerance for residuals.
+            
+        Returns
+        -------
+        EckartAlignmentResult
+            Structured result containing aligned target coordinates, rotation matrix U, and Eckart residual norms.
+        """
+        target_arr = np.asarray(target_coords, dtype=np.float64)
+        ref_arr = np.asarray(ref_coords, dtype=np.float64)
+        
+        if target_arr.shape != ref_arr.shape:
+            raise ValueError(
+                f"[DIMENSION MISMATCH] Target shape {target_arr.shape} does not match reference shape {ref_arr.shape}."
+            )
+        if target_arr.ndim != 2 or target_arr.shape[1] != 3:
+            raise ValueError(f"[INVALID SHAPE] Coordinates must have shape (N, 3), got {target_arr.shape}.")
+            
+        masses_arr = resolve_atomic_masses(target_arr, masses=masses, symbols=symbols)
+        total_mass = np.sum(masses_arr)
+        
+        # Center both conformations at their respective mass-weighted COM
+        target_com, _ = translate_to_center_of_mass(target_arr, masses=masses_arr)
+        ref_com, _ = translate_to_center_of_mass(ref_arr, masses=masses_arr)
+        
+        # Mass-weighted correlation matrix: F = target_com^T @ (diag(masses) @ ref_com)
+        F = target_com.T @ (ref_com * masses_arr[:, np.newaxis])
+        
+        # SVD: F = V @ S @ Wt
+        V, S, Wt = np.linalg.svd(F)
+        
+        # Proper rotation check to avoid reflections: d = det(V @ Wt)
+        d = float(np.linalg.det(V @ Wt))
+        diag = np.array([1.0, 1.0, 1.0 if d >= 0.0 else -1.0], dtype=np.float64)
+        U = V @ np.diag(diag) @ Wt
+        
+        # Safeguard strictly det(U) = +1.0
+        if np.linalg.det(U) < 0.0:
+            U = V @ np.diag([1.0, 1.0, -1.0]) @ Wt
+            
+        # Aligned coordinates
+        aligned_coords = target_com @ U
+        
+        # Translational Eckart condition residual: sum(m_i * r'_i) / M
+        trans_res = float(np.linalg.norm(np.sum(masses_arr[:, np.newaxis] * aligned_coords, axis=0) / total_mass))
+        
+        # Rotational Eckart condition residual torque: sum(m_i * (ref_com x aligned_coords))
+        rot_torque = np.sum(masses_arr[:, np.newaxis] * np.cross(ref_com, aligned_coords), axis=0)
+        rot_res = float(np.linalg.norm(rot_torque))
+        
+        # Mass-weighted RMSD
+        diff = aligned_coords - ref_com
+        sq_dist = np.sum(diff**2, axis=-1)
+        rmsd = float(np.sqrt(np.sum(masses_arr * sq_dist) / total_mass))
+        
+        return EckartAlignmentResult(
+            aligned_coords=aligned_coords,
+            rotation_matrix=U,
+            rmsd=rmsd,
+            residual_rotational_norm=rot_res,
+            translational_residual_norm=trans_res,
+        )
+
+
+def align_to_eckart_frame(
+    target_coords: np.ndarray,
+    ref_coords: np.ndarray,
+    masses: Optional[Sequence[float] | np.ndarray] = None,
+    symbols: Optional[Sequence[str]] = None,
+    tolerance: float = 1e-12,
+) -> EckartAlignmentResult:
+    """Convenience functional wrapper for mass-weighted Eckart frame alignment."""
+    return EckartFrameAligner.align(
+        target_coords=target_coords,
+        ref_coords=ref_coords,
+        masses=masses,
+        symbols=symbols,
+        tolerance=tolerance,
+    )
+
+
+# ==============================================================================
+# 4. Vibrational Projector Engine
+# ==============================================================================
+
+class VibrationalProjector:
+    """Constructs idempotent vibrational projection matrices P_vib and projects Cartesian/mass-weighted Hessians."""
+    
+    @staticmethod
+    def construct_vibrational_projector(
+        coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+        is_linear: bool = False,
+    ) -> np.ndarray:
+        """Constructs (3N, 3N) mass-weighted vibrational projection operator P_vib = I - P_rigid.
+        
+        Properties:
+        - Idempotent: P_vib @ P_vib = P_vib
+        - Symmetric: P_vib^T = P_vib
+        - Trace invariant: Tr(P_vib) = 3N - 6 (or 3N - 5 for linear molecules)
+        
+        Parameters
+        ----------
+        coords : np.ndarray
+            Molecular coordinates (N, 3).
+        masses : Sequence[float] | np.ndarray, optional
+            Atomic masses in amu.
+        symbols : Sequence[str], optional
+            Atomic symbols.
+        is_linear : bool, default False
+            Whether the molecule is linear (5 rigid body modes instead of 6).
+            
+        Returns
+        -------
+        np.ndarray
+            (3N, 3N) float64 vibrational projector matrix.
+        """
+        coords_arr = np.asarray(coords, dtype=np.float64)
+        masses_arr = resolve_atomic_masses(coords_arr, masses=masses, symbols=symbols)
+        coords_com, _ = translate_to_center_of_mass(coords_arr, masses=masses_arr)
+        
+        N = len(coords_com)
+        total_mass = np.sum(masses_arr)
+        sqrt_m = np.sqrt(masses_arr)
+        
+        # 3 mass-weighted translational basis vectors
+        D_trans = np.zeros((3 * N, 3), dtype=np.float64)
+        for i in range(N):
+            w = sqrt_m[i] / np.sqrt(total_mass)
+            D_trans[3 * i, 0] = w
+            D_trans[3 * i + 1, 1] = w
+            D_trans[3 * i + 2, 2] = w
+            
+        # 3 mass-weighted rotational basis vectors
+        D_rot = np.zeros((3 * N, 3), dtype=np.float64)
+        for i in range(N):
+            sm = sqrt_m[i]
+            x, y, z = coords_com[i]
+            # Rotation about x: sm * (0, -z, y)
+            D_rot[3 * i, 0] = 0.0
+            D_rot[3 * i + 1, 0] = -sm * z
+            D_rot[3 * i + 2, 0] = sm * y
+            # Rotation about y: sm * (z, 0, -x)
+            D_rot[3 * i, 1] = sm * z
+            D_rot[3 * i + 1, 1] = 0.0
+            D_rot[3 * i + 2, 1] = -sm * x
+            # Rotation about z: sm * (-y, x, 0)
+            D_rot[3 * i, 2] = -sm * y
+            D_rot[3 * i + 1, 2] = sm * x
+            D_rot[3 * i + 2, 2] = 0.0
+            
+        D_rigid = np.hstack([D_trans, D_rot])  # (3N, 6)
+        
+        # SVD orthonormalization
+        U_svd, _, _ = np.linalg.svd(D_rigid, full_matrices=False)
+        k_rigid = 5 if is_linear else min(6, 3 * N)
+        
+        E_rigid = U_svd[:, :k_rigid]
+        P_rigid = E_rigid @ E_rigid.T
+        P_vib = np.eye(3 * N, dtype=np.float64) - P_rigid
+        return P_vib
+
+    def project_mass_weighted_hessian(
+        self,
+        H_mw: np.ndarray,
+        coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+        is_linear: bool = False,
+    ) -> np.ndarray:
+        """Projects mass-weighted Hessian H_mw (3N, 3N) removing 6 (or 5) rigid body translational/rotational modes.
+        
+        H_mw_proj = P_vib @ H_mw @ P_vib
+        
+        Parameters
+        ----------
+        H_mw : np.ndarray
+            (3N, 3N) mass-weighted Hessian.
+        coords : np.ndarray
+            Cartesian coordinates (N, 3).
+        masses : Sequence[float] | np.ndarray, optional
+            Atomic masses.
+        symbols : Sequence[str], optional
+            Atomic symbols.
+        is_linear : bool, default False
+            Whether molecule is linear.
+            
+        Returns
+        -------
+        np.ndarray
+            (3N, 3N) projected mass-weighted Hessian.
+        """
+        H_mw_arr = np.asarray(H_mw, dtype=np.float64)
+        P_vib = self.construct_vibrational_projector(coords, masses=masses, symbols=symbols, is_linear=is_linear)
+        return P_vib @ H_mw_arr @ P_vib
+
+    def project_cartesian_hessian(
+        self,
+        H_cart: np.ndarray,
+        coords: np.ndarray,
+        masses: Optional[Sequence[float] | np.ndarray] = None,
+        symbols: Optional[Sequence[str]] = None,
+        is_linear: bool = False,
+    ) -> np.ndarray:
+        """Projects Cartesian Hessian H_cart (3N, 3N) removing rigid body modes via mass-weighting and unweighting.
+        
+        Parameters
+        ----------
+        H_cart : np.ndarray
+            (3N, 3N) Cartesian Hessian.
+        coords : np.ndarray
+            Cartesian coordinates (N, 3).
+        masses : Sequence[float] | np.ndarray, optional
+            Atomic masses.
+        symbols : Sequence[str], optional
+            Atomic symbols.
+        is_linear : bool, default False
+            Whether molecule is linear.
+            
+        Returns
+        -------
+        np.ndarray
+            (3N, 3N) projected Cartesian Hessian.
+        """
+        H_cart_arr = np.asarray(H_cart, dtype=np.float64)
+        masses_arr = resolve_atomic_masses(coords, masses=masses, symbols=symbols)
+        sqrt_m_3n = np.repeat(np.sqrt(masses_arr), 3)
+        inv_sqrt_m = np.zeros_like(masses_arr)
+        pos_mask = masses_arr > 0.0
+        inv_sqrt_m[pos_mask] = 1.0 / np.sqrt(masses_arr[pos_mask])
+        inv_sqrt_m_3n = np.repeat(inv_sqrt_m, 3)
+        
+        # Mass-weight Cartesian Hessian: H_mw = M^(-1/2) @ H_cart @ M^(-1/2)
+        H_mw = H_cart_arr * np.outer(inv_sqrt_m_3n, inv_sqrt_m_3n)
+        H_mw_proj = self.project_mass_weighted_hessian(H_mw, coords, masses=masses_arr, is_linear=is_linear)
+        # Restore to Cartesian space: H_cart_proj = M^(1/2) @ H_mw_proj @ M^(1/2)
+        H_cart_proj = H_mw_proj * np.outer(sqrt_m_3n, sqrt_m_3n)
+        return H_cart_proj
+
+
+# ==============================================================================
+# 5. Unified Standardization Pipeline & ToposAlignmentResult
+# ==============================================================================
+
+class ToposAlignmentResult(BaseModel):
+    """Unified result container for molecular topology standardization and alignment."""
+    model_config = ConfigDict(arbitrary_types_allowed=True, extra="ignore")
+
+    aligned_coords: Any = Field(
+        ..., description="Principal-axis aligned Cartesian coordinates (N, 3)"
+    )
+    center_of_mass: Any = Field(
+        ..., description="Center of mass vector (3,) (zeros for aligned frame)"
+    )
+    n_atoms: int = Field(
+        ..., description="Total atom count (including ghost atoms)"
+    )
+    n_ghost_atoms: int = Field(
+        ..., description="Number of ghost atoms"
+    )
+    top_type: str = Field(
+        ..., description="Rotor classification: asymmetric_top, oblate_symmetric_top, prolate_symmetric_top, spherical_top, linear"
+    )
+    inertial_defect: float = Field(
+        ..., description="Inertial defect Delta in amu * Angstrom^2"
+    )
+    rays_kappa: float = Field(
+        ..., description="Ray's asymmetry parameter kappa in [-1.0, 1.0]"
+    )
+    rotational_constants_mhz: Tuple[float, float, float] = Field(
+        ..., description="Rotational constants (A, B, C) in MHz"
+    )
+    rotational_constants_ghz: Tuple[float, float, float] = Field(
+        ..., description="Rotational constants (A, B, C) in GHz"
+    )
+    rotational_constants_cm1: Tuple[float, float, float] = Field(
+        ..., description="Rotational constants (A, B, C) in cm^-1"
+    )
+    eigenvalues_amu_angstrom2: Tuple[float, float, float] = Field(
+        ..., description="Principal moments of inertia Ia <= Ib <= Ic"
+    )
+    planar_moments: Tuple[float, float, float] = Field(
+        ..., description="Planar moments (Pa, Pb, Pc)"
+    )
+    rotation_matrix: Any = Field(
+        ..., description="Principal axes rotation matrix V (3, 3)"
+    )
+    inertia_tensor_result: InertiaTensorResult = Field(
+        ..., description="Detailed moment of inertia result"
+    )
+    eckart_alignment_result: Optional[EckartAlignmentResult] = Field(
+        None, description="Optional Eckart frame alignment result"
+    )
+
+    @field_serializer("aligned_coords", "center_of_mass", "rotation_matrix", check_fields=False)
+    def _serialize_numpy(self, val: Any) -> Any:
+        if isinstance(val, np.ndarray):
+            return val.tolist()
+        return val
+
+
+def standardize_molecular_topology(
+    mol: Any,
+    symbols: Optional[Sequence[str]] = None,
+    masses: Optional[Sequence[float] | np.ndarray] = None,
+    ref_coords: Optional[np.ndarray] = None,
+    is_linear: Optional[bool] = None,
+) -> ToposAlignmentResult:
+    """Standardizes molecular topology by shifting to COM, aligning to principal axes, and optionally performing Eckart frame alignment.
+    
+    Accepts:
+    - Sequence of AtomModel or atom dicts
+    - Dict with 'coords' and 'symbols' or 'atoms'
+    - MolecularGraph object
+    - Raw numpy array of coordinates (with symbols or masses provided)
+    
+    Parameters
+    ----------
+    mol : Any
+        Molecular representation (AtomModel sequence, dict, MolecularGraph, or numpy array).
+    symbols : Sequence[str], optional
+        Explicit elemental symbols.
+    masses : Sequence[float] | np.ndarray, optional
+        Explicit atomic masses.
+    ref_coords : np.ndarray, optional
+        Reference coordinates for optional Eckart frame alignment.
+    is_linear : bool, optional
+        Explicit linear molecule override.
+        
+    Returns
+    -------
+    ToposAlignmentResult
+        Comprehensive standardized alignment result model.
+    """
+    coords_list: list[list[float]] = []
+    extracted_symbols: list[str] = []
+    
+    # 1. Parse mol input
+    if isinstance(mol, dict):
+        if "coords" in mol:
+            coords_arr = np.asarray(mol["coords"], dtype=np.float64)
+            if "symbols" in mol:
+                extracted_symbols = list(mol["symbols"])
+        elif "atoms" in mol:
+            for item in mol["atoms"]:
+                if AtomModel is not None and isinstance(item, AtomModel):
+                    coords_list.append(list(item.coords))
+                    extracted_symbols.append(item.symbol)
+                elif isinstance(item, dict):
+                    sym = item.get("symbol")
+                    pos = item.get("coords", item.get("position"))
+                    if pos is None and "x" in item and "y" in item and "z" in item:
+                        pos = [item["x"], item["y"], item["z"]]
+                    if pos is None:
+                        raise ValueError(f"[INVALID DATA] Atom dictionary missing coordinates: {item}")
+                    if sym is None:
+                        raise ValueError(f"[INVALID DATA] Atom dictionary missing atomic symbol: {item}")
+                    coords_list.append([float(x) for x in pos])
+                    extracted_symbols.append(str(sym))
+                elif hasattr(item, "coords") and hasattr(item, "symbol"):
+                    coords_list.append(list(item.coords))
+                    extracted_symbols.append(str(item.symbol))
+            coords_arr = np.array(coords_list, dtype=np.float64)
+        else:
+            raise ValueError("[INVALID DATA] Dict molecular input must contain 'coords' or 'atoms'.")
+            
+    elif hasattr(mol, "atoms"):
+        for item in mol.atoms:
+            if hasattr(item, "coords"):
+                coords_list.append(list(item.coords))
+            elif hasattr(item, "x") and hasattr(item, "y") and hasattr(item, "z"):
+                coords_list.append([float(item.x), float(item.y), float(item.z)])
+            if hasattr(item, "symbol"):
+                extracted_symbols.append(str(item.symbol))
+        coords_arr = np.array(coords_list, dtype=np.float64)
+        
+    elif isinstance(mol, (list, tuple)) and len(mol) > 0 and (
+        (AtomModel is not None and isinstance(mol[0], AtomModel))
+        or isinstance(mol[0], dict)
+        or hasattr(mol[0], "symbol")
+    ):
+        for item in mol:
+            if AtomModel is not None and isinstance(item, AtomModel):
+                coords_list.append(list(item.coords))
+                extracted_symbols.append(item.symbol)
+            elif isinstance(item, dict):
+                sym = item.get("symbol")
+                pos = item.get("coords", item.get("position"))
+                if pos is None and "x" in item and "y" in item and "z" in item:
+                    pos = [item["x"], item["y"], item["z"]]
+                if pos is None:
+                    raise ValueError(f"[INVALID DATA] Atom dictionary missing coordinates: {item}")
+                if sym is None:
+                    raise ValueError(f"[INVALID DATA] Atom dictionary missing atomic symbol: {item}")
+                coords_list.append([float(x) for x in pos])
+                extracted_symbols.append(str(sym))
+            elif hasattr(item, "coords") and hasattr(item, "symbol"):
+                coords_list.append(list(item.coords))
+                extracted_symbols.append(str(item.symbol))
+        coords_arr = np.array(coords_list, dtype=np.float64)
+        
+    else:
+        coords_arr = np.asarray(mol, dtype=np.float64)
+        if coords_arr.ndim != 2 or coords_arr.shape[1] != 3:
+            raise ValueError(f"[INVALID SHAPE] Input coordinates must have shape (N, 3), got {coords_arr.shape}.")
+            
+    # Resolve symbols
+    if symbols is not None:
+        final_symbols = list(symbols)
+    elif extracted_symbols:
+        final_symbols = extracted_symbols
+    else:
+        final_symbols = None
+
+    # Count ghost atoms
+    n_atoms = len(coords_arr)
+    if final_symbols is not None:
+        n_ghost_atoms = sum(1 for s in final_symbols if is_ghost_symbol(s))
+    elif masses is not None:
+        n_ghost_atoms = sum(1 for m in masses if m == 0.0)
+    else:
+        n_ghost_atoms = 0
+
+    # Resolve masses
+    masses_arr = resolve_atomic_masses(coords_arr, masses=masses, symbols=final_symbols)
+
+    # Center of mass and principal axes alignment
+    inertia_engine = MomentOfInertiaEngine()
+    inertia_res = inertia_engine.align_to_principal_axes(coords_arr, masses=masses_arr)
+
+    # Optional Eckart frame alignment if ref_coords provided
+    eckart_res: Optional[EckartAlignmentResult] = None
+    if ref_coords is not None:
+        aligner = EckartFrameAligner()
+        eckart_res = aligner.align(coords_arr, ref_coords=ref_coords, masses=masses_arr)
+
+    # Center of mass of standardized aligned molecule is (0, 0, 0)
+    aligned_com = np.zeros(3, dtype=np.float64)
+
+    return ToposAlignmentResult(
+        aligned_coords=inertia_res.aligned_coords,
+        center_of_mass=aligned_com,
+        n_atoms=n_atoms,
+        n_ghost_atoms=n_ghost_atoms,
+        top_type=inertia_res.top_type,
+        inertial_defect=inertia_res.inertial_defect,
+        rays_kappa=inertia_res.rays_kappa,
+        rotational_constants_mhz=inertia_res.rotational_constants_mhz,
+        rotational_constants_ghz=inertia_res.rotational_constants_ghz,
+        rotational_constants_cm1=inertia_res.rotational_constants_cm1,
+        eigenvalues_amu_angstrom2=inertia_res.eigenvalues_amu_angstrom2,
+        planar_moments=inertia_res.planar_moments,
+        rotation_matrix=inertia_res.rotation_matrix,
+        inertia_tensor_result=inertia_res,
+        eckart_alignment_result=eckart_res,
+    )

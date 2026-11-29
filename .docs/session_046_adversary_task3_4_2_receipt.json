@@ -1,0 +1,69 @@
+{
+  "audit_receipt_id": "COCHEM-ADVERSARY-RECEIPT-SESSION-046-TASK3-4-2-RATIFIED-20260911",
+  "council_session_id": "COUNCIL-SESSION-046",
+  "auditing_agent": "adversary",
+  "audit_role": "Ruthless Red-Team Meta-Auditor, CoChem Agent Council",
+  "supervising_authority": "0rchestrator",
+  "audit_type": "ADVERSARIAL_RED_TEAM_POST_REMEDIATION_META_AUDIT",
+  "timestamp": "2026-09-11T01:26:00-05:00",
+  "verdict": "PASS",
+  "statutory_verdict": "[STATUS: DUAL-RATIFIED]",
+  "target_work_package": "TASK-3-4-2-COUPLED-GRID-SCF-MATHEMATICAL-MAPPING",
+  "deliverable_document_id": "COCHEM-MATH-TASK3-4-2-CONVERGENCE-BOUNDS-20260911",
+  "deliverable_filename": "task3_4_2_coupled_grid_scf_mapping.md",
+  "authoring_agent": "researcher",
+  "accountable_agent": "cochem-sdp-manager",
+  "interrogated_qa_agent": "cochem-audit",
+  "interrogated_qa_receipt_id": "COCHEM-AUDIT-RECEIPT-SESSION-046-TASK3-4-2-RATIFIED-20260911",
+  "remediation_git_commit": "8408988",
+  "qa_ratification_git_commit": "98d6508",
+  "statutory_verification_scorecard": {
+    "def_phys_01_nuclidic_mass_12c": "PASS [Authentic Carbon-12 mass 12.0 u; Ia=44.195907, Ib=109.276709, Ic=151.156987 u*A^2; A=11434.97, B=4624.76, C=3343.41 MHz verified] [M]",
+    "def_math_01_force_constant_conversion": "PASS [0.069 mdyn/A = 6.90 N/m = 4.431904e-3 Eh/bohr^2; Delta R_max = 0.001194 A; |Delta B / B| = 0.0702% at 3.40 A and 0.0823% at 2.90 A verified] [M]",
+    "def_hash_01_table_8_persistence": "PASS [Section 8 Table 8 records invariant commitment; Quine hash drift resolved; 100% bitwise parity confirmed] [M]",
+    "def_rat_02_premature_ratification_closure": "PASS [Prior premature pass superseded by formal forensic indictment and independent multi-agent re-audit] [M]",
+    "zero_mock_ast_and_pytest": "PASS [anti_spoof_linter.py strict exit code 0; test_chunk17_verification_suite.py 11/11 passed in 16.32s] [M]",
+    "git_staged_cleanliness_pca_13": "PASS [Clean commits 8408988 and 98d6508; zero uncommitted diffs on work package artifacts] [M]"
+  },
+  "mirrors_verified": [
+    {
+      "path": "C:/Users/ansac/.gemini/antigravity-cli/scratch/task3_4_2_coupled_grid_scf_mapping.md",
+      "bytes": 34646,
+      "lines": 346,
+      "sha256": "4F8C54A9B2178DF04653C57F00987A145D85A6CEDDF8B24F8333138BBAAB46A0"
+    },
+    {
+      "path": "D:/__CoChem/GitHub-Repo/CoChem-BASE/.docs/task3_4_2_coupled_grid_scf_mapping.md",
+      "bytes": 34646,
+      "lines": 346,
+      "sha256": "4F8C54A9B2178DF04653C57F00987A145D85A6CEDDF8B24F8333138BBAAB46A0"
+    },
+    {
+      "path": "D:/__CoChem/.docs/task3_4_2_coupled_grid_scf_mapping.md",
+      "bytes": 34646,
+      "lines": 346,
+      "sha256": "4F8C54A9B2178DF04653C57F00987A145D85A6CEDDF8B24F8333138BBAAB46A0"
+    },
+    {
+      "path": "D:/__CoChem/__agentic/dropzones/inbox_srs/task3_4_2_coupled_grid_scf_mapping.md",
+      "bytes": 34646,
+      "lines": 346,
+      "sha256": "4F8C54A9B2178DF04653C57F00987A145D85A6CEDDF8B24F8333138BBAAB46A0"
+    },
+    {
+      "path": "C:/Users/ansac/.gemini/antigravity-cli/brain/39d42e6e-e595-4b4e-aea8-48b46da608bd/task3_4_2_coupled_grid_scf_mapping.md",
+      "bytes": 34646,
+      "lines": 346,
+      "sha256": "4F8C54A9B2178DF04653C57F00987A145D85A6CEDDF8B24F8333138BBAAB46A0"
+    }
+  ],
+  "audit_report_reference": {
+    "report_id": "COCHEM-ADVERSARY-AUDIT-SESSION-046-TASK3-4-2-RATIFICATION-20260911",
+    "sha256": "EB3AE8AC133AE8383BE2A2AF94A01CF208858D002FAE9B9AED32EA477F54CBBB",
+    "bytes": 9487,
+    "lines": 95
+  },
+  "dual_ratification_status": "DUALLY_RATIFIED",
+  "council_resolution": "COCHEM-COUNCIL-RES-047",
+  "provenance": "[M]"
+}

@@ -1,0 +1,44 @@
+# Keep every tracked text file byte-identical on native Windows, Linux and macOS.
+# Git detects binary files; the scientific provenance exceptions below retain
+# their original bytes even when an independently measured output is textual.
+* text=auto eol=lf
+
+# Preserve independently hashed scientific fixture bytes on every platform.
+# Native output whitespace is part of its immutable provenance.
+examples/product_b/gaas_ordered.cif -text -whitespace
+examples/jobs/water.xyz -text -whitespace
+tests/data/h2co_eq.xyz -text -whitespace
+tests/data/orca_6_1_1_water_hf_sto3g/provenance.json -text -whitespace
+tests/data/orca_6_1_1_water_hf_sto3g/water.engrad -text -whitespace
+tests/data/orca_6_1_1_water_hf_sto3g/water.hess -text -whitespace
+tests/data/orca_6_1_1_water_hf_sto3g/water.inp -text -whitespace
+tests/data/orca_6_1_1_water_hf_sto3g/water.out.txt -text -whitespace
+tests/data/orca_6_1_1_water_hf_sto3g/water.xyz -text -whitespace
+tests/data/water.xyz -text -whitespace
+tests/data/water_dimer.xyz -text -whitespace
+tests/data/water_eq.xyz -text -whitespace
+tests/data/cfour_2_1_water_hf_sto3g/provenance.json -text -whitespace
+tests/data/cfour_2_1_water_hf_sto3g/water.out.txt -text -whitespace
+tests/data/conformer_pool_native_topos_xtb.json -text -whitespace
+tests/fixtures/orca_6_1_1/h2-canonical-ccsdt-cc-pVQZ.inp -text -whitespace
+tests/fixtures/orca_6_1_1/h2-canonical-ccsdt-cc-pVQZ.out -text -whitespace
+tests/fixtures/orca_6_1_1/h2-canonical-ccsdt-cc-pVTZ.inp -text -whitespace
+tests/fixtures/orca_6_1_1/h2-canonical-ccsdt-cc-pVTZ.out -text -whitespace
+tests/fixtures/trajectories/xtb-6.7.1-water-optimization.xyz -text -whitespace
+tests/fixtures/orca_6_1_1/water-hf-stationary-restart-excerpt.out -text -whitespace
+
+tests/data/xtb_6_7_1_native_gradients/gfn2/gradient -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfn2/input.xyz -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfn2/provenance.json -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfn2/stderr.txt -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfn2/stdout.txt -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfnff/gradient -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfnff/input.xyz -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfnff/provenance.json -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfnff/stderr.txt -text -whitespace
+tests/data/xtb_6_7_1_native_gradients/gfnff/stdout.txt -text -whitespace
+tests/data/orca_6_1_1_stationary_trah_dft/provenance.json -text -whitespace
+tests/data/orca_6_1_1_stationary_trah_dft/stationary.engrad -text -whitespace
+tests/data/orca_6_1_1_stationary_trah_dft/stationary.inp -text -whitespace
+tests/data/orca_6_1_1_stationary_trah_dft/stationary.out.txt -text -whitespace
+tests/data/orca_6_1_1_stationary_trah_dft/stationary.xyz -text -whitespace

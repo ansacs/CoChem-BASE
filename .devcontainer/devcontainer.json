@@ -1,0 +1,62 @@
+{
+  "name": "CoChem-BASE dashboard",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "containerEnv": {
+    "COCHEM_ARTIFACT_DIR": "/home/vscode/CoChem_Artifacts",
+    "QT_QPA_PLATFORM": "offscreen",
+    "COCHEM_HEADLESS": "1",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "PIP_NO_CACHE_DIR": "1",
+    "COCHEM_STUDENT_AUTO_SETUP": "true",
+    "COCHEM_STUDENT_AUTO_REMOTE_CHECK": "false",
+    "COCHEM_MODULES": "topos torq",
+    "COCHEM_UPDATE_CHANNEL": "canonical-default-branch"
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/CoChem_Artifacts/bin:/home/vscode/CoChem_Artifacts/ui-env/bin:${containerEnv:PATH}"
+  },
+  "mounts": [
+    "source=cochem-base-artifacts,target=/home/vscode/CoChem_Artifacts,type=volume"
+  ],
+  "updateContentCommand": "bash scripts/setup_devcontainer.sh",
+  "postCreateCommand": "bash scripts/setup_devcontainer.sh",
+  "postStartCommand": "python3 scripts/hosted_dashboard.py start --ensure-setup",
+  "postAttachCommand": "python3 scripts/hosted_dashboard.py workspace",
+  "forwardPorts": [
+    8866
+  ],
+  "portsAttributes": {
+    "8866": {
+      "label": "CoChem Voil\u00e0 dashboard",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/CoChem_Artifacts/ui-env/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": [
+          "-c",
+          "pytest-srs.ini"
+        ]
+      }
+    },
+    "codespaces": {
+      "repositories": {}
+    }
+  }
+}
