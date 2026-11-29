@@ -1,0 +1,1256 @@
+=== UTC: 2026-11-29T03:47:24Z ===
+=== 1) df & du ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G   23G  7.6G  75% /
+7.1G	/home/vscode/CoChem_Artifacts
+=== 2) cochem-spycfit ===
+/home/vscode/CoChem_Artifacts/bin/cochem-spycfit
+usage: spcat_runner.py [-h] --a-mhz A_MHZ --b-mhz B_MHZ --c-mhz C_MHZ
+                       [--dj-khz DJ_KHZ] [--djk-khz DJK_KHZ] [--dk-khz DK_KHZ]
+                       [--d1-khz D1_KHZ] [--d2-khz D2_KHZ] [--mu-a MU_A]
+                       [--mu-b MU_B] [--mu-c MU_C]
+                       [--temperature-k TEMPERATURE_K]
+                       [--freq-min-ghz FREQ_MIN_GHZ]
+                       [--freq-max-ghz FREQ_MAX_GHZ] [--constant-type {B0,Be}]
+                       [--delta-b-vib-mhz DELTA_B_VIB_MHZ]
+                       [--allow-unvibrated-be] [--spcat-bin SPCAT_BIN]
+                       [--scratch-dir SCRATCH_DIR] [--output-csv OUTPUT_CSV]
+                       [--output-json OUTPUT_JSON]
+                       [--output-parquet OUTPUT_PARQUET]
+
+Pickett SPCAT asymmetric-top rotational catalog runner (uses compiled JPL
+calpgm spcat on PATH; fails closed with honest PENDING when absent; CSV/JSON
+work with zero pyarrow dependency).
+
+options:
+  -h, --help            show this help message and exit
+  --a-mhz A_MHZ         Rotational constant A (MHz).
+  --b-mhz B_MHZ         Rotational constant B (MHz).
+  --c-mhz C_MHZ         Rotational constant C (MHz).
+  --dj-khz DJ_KHZ       Quartic distortion D_J (kHz).
+  --djk-khz DJK_KHZ     Quartic distortion D_JK (kHz).
+  --dk-khz DK_KHZ       Quartic distortion D_K (kHz).
+  --d1-khz D1_KHZ       Quartic distortion d_1 (kHz).
+  --d2-khz D2_KHZ       Quartic distortion d_2 (kHz).
+  --mu-a MU_A           Dipole component mu_a (Debye).
+  --mu-b MU_B           Dipole component mu_b (Debye).
+  --mu-c MU_C           Dipole component mu_c (Debye).
+  --temperature-k TEMPERATURE_K
+                        Rotational temperature T_rot (K, default: 2.0).
+  --freq-min-ghz FREQ_MIN_GHZ
+                        Optional minimum frequency filter (GHz, e.g. 8.0).
+  --freq-max-ghz FREQ_MAX_GHZ
+                        Optional maximum frequency filter (GHz, e.g. 18.0).
+  --constant-type {B0,Be}
+                        Constant provenance (B0 or Be).
+  --delta-b-vib-mhz DELTA_B_VIB_MHZ
+                        Vibrational correction Delta B_vib (MHz).
+  --allow-unvibrated-be
+                        Explicitly permit pure equilibrium B_e simulation.
+  --spcat-bin SPCAT_BIN
+                        Optional explicit path to Pickett spcat executable.
+  --scratch-dir SCRATCH_DIR
+                        Optional scratch directory for Pickett decks.
+  --output-csv OUTPUT_CSV
+                        Optional output CSV path (zero pyarrow required).
+  --output-json OUTPUT_JSON
+                        Optional output JSON path (zero pyarrow required).
+  --output-parquet OUTPUT_PARQUET
+                        Optional output Parquet path (requires pyarrow).
+=== 3) topos ===
+{
+  "software": "CoChem-TOPOS",
+  "version": "0.1.0",
+  "schema_version": "topos/0.1.0",
+  "profile_revision": "topos-0.1.0-supported-profile-v1",
+  "full_method_matrix": {
+    "revision": "method-matrix-v4-2026-08-09",
+    "source_sha256": "d4b382c88d9734eef844e6dcaafdca06e5901c482fa0f4c17ca1efeb4f5c989d",
+    "rows": 140,
+    "owner_counts": {
+      "TOPOS": 44,
+      "TORQ": 96
+    },
+    "execution": "Use matrix planning for exact prerequisites; catalog membership does not establish an executable route."
+  },
+  "mandatory_ecosystem": {
+    "available": true,
+    "components": {
+      "CoChem-BASE": {
+        "available": true,
+        "kind": "installed",
+        "version": "1.1.0",
+        "path": "/home/vscode/CoChem_Artifacts/Modules/topos/1e3c6ccaeb5d2daf942b7105481c59b7ef82f159/policies/fe7d4abbc59593f23884ee2266d445b7fa7c5d5f997bafe685bb04c6b7cb7f10/env/lib/python3.12/site-packages/cochem_base"
+      },
+      "CoChem-TOPOS": {
+        "available": true,
+        "kind": "installed",
+        "version": "0.1.0",
+        "path": "/home/vscode/CoChem_Artifacts/Modules/topos/1e3c6ccaeb5d2daf942b7105481c59b7ef82f159/policies/fe7d4abbc59593f23884ee2266d445b7fa7c5d5f997bafe685bb04c6b7cb7f10/env/lib/python3.12/site-packages/topos/__init__.py"
+      },
+      "CoChem-TORQ": {
+        "available": true,
+        "kind": "cli-executable",
+        "installed": true,
+        "resolution": "artifact-bin",
+        "command": "cochem-torq",
+        "executable": "/home/vscode/CoChem_Artifacts/bin/cochem-torq",
+        "resolved_path": "/home/vscode/CoChem_Artifacts/bin/cochem-torq",
+        "distribution_in_current_environment": false,
+        "consumer_ready": false,
+        "execution": "Separate module environment console script; not imported or executed by TOPOS"
+      }
+    },
+    "problems": []
+  },
+  "profiles": {
+    "screening-v1": {
+      "engine": "xtb",
+      "convergence": "native normal",
+      "purpose": "screening"
+    },
+    "xtb-tight-v1": {
+      "engine": "xtb",
+      "convergence": "native tight",
+      "purpose": "screening"
+    },
+    "xtb-vtight-v1": {
+      "engine": "xtb",
+      "convergence": "native vtight",
+      "purpose": "screening"
+    },
+    "xtb-extreme-v1": {
+      "engine": "xtb",
+      "convergence": "native extreme",
+      "purpose": "stationary derivative reference"
+    },
+    "orca-mapping-v4.2": {
+      "engine": "orca",
+      "convergence": "TightSCF; explicit ConvCheckMode 0 and SCF TolE 1e-10",
+      "purpose": "refinement",
+      "source": ".docs/TOPOS_SCF_V42_PROFILE_REVIEW.md",
+      "validation_scope": "genuine historical-source water consistency diagnostic; other routes require separate live acceptance",
+      "numerical_profile_sha256": "4602e10717fc394e476136321f1ab4bbe168c55f19055b83b4b65b0bdb30a965"
+    },
+    "orca-mapping-v4.1": {
+      "engine": "orca",
+      "convergence": "mapping-v4.1 explicit thresholds",
+      "purpose": "refinement",
+      "source": ".docs/method_matrix.md"
+    }
+  },
+  "engines": {
+    "xtb": {
+      "executable_discovered": true,
+      "methods": [
+        "GFN2-xTB"
+      ],
+      "device": "cpu",
+      "validation": "verify per execution"
+    },
+    "orca": {
+      "executable_discovered": false,
+      "methods": [
+        "HF-3c",
+        "r2SCAN-3c",
+        "HF",
+        "wB97X-V",
+        "wB97M-V",
+        "B3LYP-D4"
+      ],
+      "device": "cpu",
+      "validation": "verify per execution"
+    }
+  },
+  "supported_operations": [
+    "energy",
+    "gradient",
+    "optimize",
+    "search",
+    "frequency",
+    "thermochemistry",
+    "association",
+    "matrix"
+  ],
+  "search_algorithm": "seeded Cartesian or rigid-fragment jiggle–quench",
+  "search_algorithms": [
+    "jiggle-quench",
+    "crest",
+    "union",
+    "abcluster"
+  ],
+  "samplers": {
+    "abcluster": {
+      "version": "3.4",
+      "program": "rigidmol",
+      "potential": "explicit atom-mapped charge/Lennard-Jones rigid intermolecular force field",
+      "requirements": "cited per-atom charge/epsilon/sigma, explicit closed-shell fragments and states, BASE-audited native binary",
+      "seed": "engine-controlled random packing; no numeric seed support",
+      "refinement": "classical scores are seed observations only; every candidate requires independent requested quantum refinement",
+      "exhaustiveness": "finishing requested generations is not proof of exhaustive sampling"
+    },
+    "crest": {
+      "version": "3.0.2",
+      "potential": "external xTB 6.7.1 GFN2-xTB",
+      "profiles": [
+        "crest-imtdgc-v1",
+        "crest-mquick-v1",
+        "crest-nci-v1"
+      ],
+      "nci": "explicit confinement for declared multifragment inputs; common-level unconfined refinement",
+      "seed": "engine-controlled; no numeric seed support",
+      "isotope_labelled_dynamics": "unsupported"
+    },
+    "goat": {
+      "version": "ORCA 6.1.1",
+      "interface": "explicit matrix recipes",
+      "potential": "native r2SCAN-3c or externally audited xTB; explicit ExtOpt model manifest where selected",
+      "refinement": "search ensembles require common-level refinement and TOPOS deduplication",
+      "availability": "requires BASE-authorized ORCA and every selected potential backend"
+    }
+  },
+  "conditional_adapters": {
+    "ML": {
+      "backends": [
+        "mace",
+        "aimnet2"
+      ],
+      "devices": [
+        "cpu",
+        "gpu"
+      ],
+      "requirements": "explicit checkpoint hashes/domain/head, audited isolated BASE interpreter, actual device and VRAM",
+      "evidence_scope": "model inference; uncalibrated committee spread is not DFT accuracy"
+    },
+    "CFOUR": {
+      "interface": "typed external_protocol in matrix requests",
+      "requirements": "licensed exact native version, GENBAS hash and BASE executable authority"
+    },
+    "Psi4": {
+      "method": "SAPT2+3",
+      "requirements": "explicit orbital/fitting bases, actual BASE-audited native installation"
+    },
+    "native_analytic_Hessian": {
+      "engine": "ORCA 6.1.1",
+      "requirements": "supported SCF method, physical .hess and separate stationarity gradient"
+    },
+    "native_VPT2": {
+      "engine": "ORCA 6.1.1",
+      "interface": "topos.anharmonic",
+      "requirements": "unconstrained nonlinear semirigid minimum; not a frozen-monomer R2 force field"
+    }
+  },
+  "execution_environment": {
+    "local": "Linux through the verified BASE registry and subprocess broker",
+    "github-actions": "Private default-branch TOPOS worker provisioned by BASE; requires configured credentials and deployed workflow",
+    "development": "Explicit numerical regression runtime, excluded from mandatory ecosystem acceptance"
+  },
+  "platform": {
+    "system": "Linux",
+    "cpu_count": 2,
+    "available_memory_mb": 3585
+  },
+  "conditional_unverified": [
+    "ORCA 6.1.1 integration without installed licensed executable",
+    "TOPOS request-correlated GitHub Actions execution requires a separately recorded live acceptance run",
+    "TORQ consumer readiness is distinct from mandatory package installation"
+  ],
+  "unavailable": [
+    "native Windows/macOS engine execution",
+    "HPC scheduler transport",
+    "Molpro F12 and MPQC native adapters",
+    "native VPT2 evaluated directly at a constrained frozen-monomer geometry",
+    "automatic kinetic grouping",
+    "automatic journal or repository deposition"
+  ],
+  "separate_module_requirements": [
+    "DVR and other TORQ-owned matrix algorithms require implemented TORQ consumers"
+  ],
+  "scientific_limits": [
+    "Finite search does not establish completeness.",
+    "Electronic-energy weights are not Gibbs populations.",
+    "Numerical convergence does not establish method accuracy.",
+    "Frozen monomer refinement validates only the allowed subspace."
+  ],
+  "deduplication": {
+    "profile": "topos-conservative-generation-v1",
+    "source": "wiki/Method_Matrix.md Appendix A.1; SRS chapters 6–7",
+    "criteria": "compatible protocol/state AND electronic energy AND equilibrium rotational constants AND proper-rotation graph-mapped RMSD",
+    "energy_kcal_mol": 0.05,
+    "rotational_fraction": 0.01,
+    "rmsd_angstrom": 0.125,
+    "limits": "fixed conservative rotational screen; not native CREGEN adaptive thresholds or spectroscopic identity"
+  }
+}
+{
+  "available": true,
+  "components": {
+    "CoChem-BASE": {
+      "available": true,
+      "kind": "installed",
+      "version": "1.1.0",
+      "path": "/home/vscode/CoChem_Artifacts/Modules/topos/1e3c6ccaeb5d2daf942b7105481c59b7ef82f159/policies/fe7d4abbc59593f23884ee2266d445b7fa7c5d5f997bafe685bb04c6b7cb7f10/env/lib/python3.12/site-packages/cochem_base"
+    },
+    "CoChem-TOPOS": {
+      "available": true,
+      "kind": "installed",
+      "version": "0.1.0",
+      "path": "/home/vscode/CoChem_Artifacts/Modules/topos/1e3c6ccaeb5d2daf942b7105481c59b7ef82f159/policies/fe7d4abbc59593f23884ee2266d445b7fa7c5d5f997bafe685bb04c6b7cb7f10/env/lib/python3.12/site-packages/topos/__init__.py"
+    },
+    "CoChem-TORQ": {
+      "available": true,
+      "kind": "cli-executable",
+      "installed": true,
+      "resolution": "artifact-bin",
+      "command": "cochem-torq",
+      "executable": "/home/vscode/CoChem_Artifacts/bin/cochem-torq",
+      "resolved_path": "/home/vscode/CoChem_Artifacts/bin/cochem-torq",
+      "distribution_in_current_environment": false,
+      "consumer_ready": false,
+      "execution": "Separate module environment console script; not imported or executed by TOPOS"
+    }
+  },
+  "problems": []
+}
+=== 4) cochem-torq ===
+[
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "citation": "Roothaan, Rev. Mod. Phys. 23, 69 (1951), doi:10.1103/RevModPhys.23.69",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-sto-3g-education",
+    "label": "RHF / STO-3G teaching calculation",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry",
+      "harmonic",
+      "equilibrium_constants",
+      "rigid_rotor_catalog"
+    ],
+    "reason": "Real restricted HF teaching baseline. Numerical qualification is scoped to tested molecules; experimental spectroscopy accuracy is uncalibrated.",
+    "recipe_sha256": "d2bd5f61cf884daf2f3d973b93bbac42673dfa61bebb9a043aba80056322e893",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "cc-pvdz",
+    "citation": "Dunning, J. Chem. Phys. 90, 1007 (1989), doi:10.1063/1.456153",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-cc-pvdz-research",
+    "label": "RHF / cc-pVDZ validation experiment",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry",
+      "harmonic",
+      "equilibrium_constants",
+      "rigid_rotor_catalog"
+    ],
+    "reason": "Explicit research validation experiment; Hartree\u2013Fock omits correlation and dispersion. It is not a matrix high-accuracy substitute.",
+    "recipe_sha256": "4dc45c550043047b001221bd98303b059f284c7b3b5e8f26bf6e3263e1c4fa10",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "availability": "documented",
+    "basis": "jun-cc-pVTZ",
+    "engine": "TORQ/PySCF research",
+    "id": "revdsd-pbep86-d4-experimental",
+    "label": "Exact revDSD-PBEP86-D4 research milestone",
+    "matrix_refs": [],
+    "method": "revdsd-pbep86-d4",
+    "method_family": "F05",
+    "products": [],
+    "reason": "Activation requires primary-source D4 recipe verification, independent energy comparison, orbital-response derivatives and separately validated higher derivatives.",
+    "recipe_sha256": "be7dfc83d568841af583ff20da0a1b19a9e07f291f23587758c2f31ebaefb261",
+    "runnable": false,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "def2-svp",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "centered_difference_of_analytic_gradient"
+    },
+    "dispersion": "d4",
+    "dispersion_version": "3.7.0",
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "harmonic_symmetry_relative_tolerance": 1e-05,
+    "id": "pbe-d4-def2-svp-validation",
+    "label": "PBE-D4 / def2-SVP local validation",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "pbe-d4",
+    "method_family": "F03",
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "hessian_step_bohr": 0.002,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry",
+      "harmonic",
+      "equilibrium_constants"
+    ],
+    "qualification_evidence": "benchmarks/generated/pyscf_cpu_qualification.json; exact tested tuples only",
+    "reason": "Genuine CPU validation experiment with tested finite-difference derivatives; requires explicit local execution. Experimental spectroscopy accuracy remains uncalibrated.",
+    "recipe_sha256": "8f6c0f95035ca88a84e1587f31f6a8d0b9cb3d41293459e8405afe87c84451bb",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "def2-svp",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "centered_difference_of_analytic_gradient"
+    },
+    "dispersion": "d4",
+    "dispersion_version": "3.7.0",
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "harmonic_symmetry_relative_tolerance": 1e-05,
+    "id": "b3lyp-d4-def2-svp-validation",
+    "label": "B3LYP-D4 / def2-SVP local validation",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "b3lyp-d4",
+    "method_family": "F04",
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "hessian_step_bohr": 0.002,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry",
+      "harmonic",
+      "equilibrium_constants"
+    ],
+    "qualification_evidence": "benchmarks/generated/pyscf_cpu_qualification.json; exact tested tuples only",
+    "reason": "Genuine CPU validation experiment with tested finite-difference derivatives; requires explicit local execution. Experimental spectroscopy accuracy remains uncalibrated.",
+    "recipe_sha256": "d2bb0712648fcbdf2eeef4c1d6058d5e900036690c546856c4a508b62f1f61a4",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "cc-pvdz",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "centered_difference_of_analytic_gradient"
+    },
+    "dispersion": null,
+    "dispersion_version": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "harmonic_symmetry_relative_tolerance": 1e-05,
+    "id": "mp2-cc-pvdz-validation",
+    "label": "MP2 / cc-pVDZ local validation",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "mp2",
+    "method_family": "F06",
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "hessian_step_bohr": 0.005,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry",
+      "harmonic",
+      "equilibrium_constants"
+    ],
+    "qualification_evidence": "benchmarks/generated/pyscf_cpu_qualification.json; exact tested tuples only",
+    "reason": "Genuine CPU validation experiment with tested finite-difference derivatives; requires explicit local execution. Experimental spectroscopy accuracy remains uncalibrated.",
+    "recipe_sha256": "7495325772a72ba800f12c11c18a3456f4c95517ee5c5011a7ac28ba2f582be5",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "anharmonic": {
+      "absolute_tolerance_hartree": 1e-06,
+      "max_evaluations": 200,
+      "max_modes": 3,
+      "relative_tolerance": 0.03,
+      "scientific_scope": "experimental finite-displacement vibrational field; independent molecular accuracy unqualified",
+      "steps_dimensionless": [
+        0.08,
+        0.04
+      ]
+    },
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "citation": "Roothaan, Rev. Mod. Phys. 23, 69 (1951), doi:10.1103/RevModPhys.23.69",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-sto-3g-anharmonic-validation",
+    "label": "RHF / STO-3G local anharmonic validation experiment",
+    "matrix_refs": [],
+    "max_atoms": 3,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-12,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry",
+      "harmonic",
+      "equilibrium_constants",
+      "anharmonic_force_field",
+      "vpt2",
+      "ground_state_constants"
+    ],
+    "reason": "Actual finite-displacement vibrational force field, bounded to three modes, with separately gated nonresonant Watson vibration\u2013rotation model predictions. Independent accuracy, resonant GVPT2 and identification qualification remain blocked.",
+    "recipe_sha256": "2510e6f1625e10947c9f6ab324596278ca4234d33efcf82a46fa85c30c362be6",
+    "reference": "restricted",
+    "relativity": "none",
+    "rovibrational": {
+      "coupling_floor_cm1": 1e-06,
+      "maximum_J": 1,
+      "maximum_anharmonic_coupling_ratio": 0.1,
+      "maximum_coriolis_coupling_ratio": 0.1,
+      "maximum_intermediate_states": 5000,
+      "maximum_modes": 3,
+      "maximum_relative_rotational_correction": 0.1,
+      "maximum_relative_vibrational_correction": 0.1,
+      "minimum_denominator_cm1": 10.0
+    },
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "citation": "Roothaan, Rev. Mod. Phys. 23, 69 (1951), doi:10.1103/RevModPhys.23.69",
+    "constraints": "explicit fixed bond-coordinate sampling; no relaxation",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-sto-3g-pes-validation",
+    "label": "RHF / STO-3G bounded fixed H2 scan validation",
+    "matrix_refs": [],
+    "max_atoms": 2,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": null,
+    "optimizer_version": null,
+    "products": [
+      "pes_scan"
+    ],
+    "reason": "Genuine approved restricted H2 fixed-point energy/gradient sampling. No constrained optimizer, state-following, search completeness or independent molecular accuracy qualification. Local validation only.",
+    "recipe_sha256": "ce6b19618d315067e595c6d1d70dfbb238be0f681d009ddefa249d52724e39ea",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "citation": "Roothaan, Rev. Mod. Phys. 23, 69 (1951), doi:10.1103/RevModPhys.23.69",
+    "constraints": "fixed minimum-displacement Cartesian embeddings of declared bond/angle/torsion coordinates",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-sto-3g-internal-pes-validation",
+    "label": "RHF / STO-3G declared internal-coordinate scan validation",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": null,
+    "optimizer_version": null,
+    "products": [
+      "pes_scan"
+    ],
+    "reason": "Genuine approved restricted molecular fixed-point energy/gradient sampling on an explicit multidimensional or periodic finite design. Coordinate construction is mathematical and does not optimize electronic energy. No branch/search completeness or independent molecular accuracy claim. Local validation only.",
+    "recipe_sha256": "0a49934ba1a898ec683354d0a324791279f32ac92fe7d310613237fca3b1a474",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "citation": "Roothaan, Rev. Mod. Phys. 23, 69 (1951), doi:10.1103/RevModPhys.23.69",
+    "constraints": "explicit internal-coordinate targets and movable atom rows",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-sto-3g-constrained-pes-validation",
+    "label": "RHF / STO-3G constrained energy optimization validation",
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "SciPy SLSQP",
+    "optimizer_version": "1.18.1",
+    "products": [
+      "constrained_geometry"
+    ],
+    "reason": "Genuine bounded energy optimization with independently checked constraints and tangent gradients. Constrained stationarity is a separate product from unconstrained equilibrium geometry; accuracy remains uncalibrated. Local validation only.",
+    "recipe_sha256": "d214a29f48638526d1f2e12b4021ae9dfde1d88aa5c8d4504d10fe5f68b935ff",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "citation": "Roothaan, Rev. Mod. Phys. 23, 69 (1951), doi:10.1103/RevModPhys.23.69",
+    "constraints": "nonperiodic water internal-coordinate targets; explicit movable rows",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "analytic"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "O"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "hf-sto-3g-relaxed-internal-pes-validation",
+    "label": "RHF / STO-3G bounded constrained-relaxation scan experiment",
+    "matrix_refs": [],
+    "max_atoms": 3,
+    "method": "hf",
+    "method_family": null,
+    "multiplicity": 1,
+    "numerical": {
+      "check_stability": true,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07
+    },
+    "optimizer": "SciPy SLSQP",
+    "optimizer_version": "1.18.1",
+    "products": [
+      "pes_scan"
+    ],
+    "reason": "Controlled local water constrained-relaxation scan with original native evaluations and independently checked constrained stationarity. No unconstrained minimum, complete PES, calibrated molecular accuracy, periodic motion, production activation or identification claim.",
+    "recipe_sha256": "ff3624f1fec92707dee8b2a48d5640f7699fb727bbb3faf0c70a35860d17a8bb",
+    "reference": "restricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "charges": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "citation": "Native PySCF 2.14.0 unrestricted implementation; method and D4 references retained in authentic engine artifacts.",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "unsupported"
+    },
+    "dispersion": null,
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "uhf-sto-3g-open-shell-validation",
+    "label": "UHF / STO-3G local state validation",
+    "local_validation_only": true,
+    "lowest_electronic_state_certified": false,
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "hf",
+    "method_family": null,
+    "minimum_established": false,
+    "multiplicities": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "numerical": {
+      "check_stability": true,
+      "dft_grid_level": 4,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07,
+      "scf_max_cycle": 150,
+      "spin_contamination_tolerance": 0.1,
+      "stability_nroots": 3,
+      "stability_tolerance": 0.0001
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry"
+    ],
+    "reason": "Genuine bounded unrestricted local validation of the requested electron count and M_S sector. Native spin contamination and reference stability are retained. No exact-spin term, lowest-state, Hessian, minimum, spectroscopy or experimental-accuracy qualification.",
+    "recipe_sha256": "9690deef217de6378882aa1645cca1b1afc44e5a0ef65864f03c20d5206ce6d3",
+    "reference": "unrestricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "spin_projection_applied": false,
+    "ui_visible": false,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "charges": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "citation": "Native PySCF 2.14.0 unrestricted implementation; method and D4 references retained in authentic engine artifacts.",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "unsupported"
+    },
+    "dispersion": "d4",
+    "dispersion_version": "3.7.0",
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "uks-pbe-d4-sto-3g-open-shell-validation",
+    "label": "UKS PBE-D4 / STO-3G local state validation",
+    "local_validation_only": true,
+    "lowest_electronic_state_certified": false,
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "pbe",
+    "method_family": null,
+    "minimum_established": false,
+    "multiplicities": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "numerical": {
+      "check_stability": true,
+      "dft_grid_level": 4,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07,
+      "scf_max_cycle": 150,
+      "spin_contamination_tolerance": 0.1,
+      "stability_nroots": 3,
+      "stability_tolerance": 0.0001
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry"
+    ],
+    "reason": "Genuine bounded unrestricted local validation of the requested electron count and M_S sector. Native spin contamination and reference stability are retained. No exact-spin term, lowest-state, Hessian, minimum, spectroscopy or experimental-accuracy qualification.",
+    "recipe_sha256": "dab79af0d91710d7926679ae736784df694052b5810221ff9c16416ba76187a6",
+    "reference": "unrestricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "spin_projection_applied": false,
+    "ui_visible": false,
+    "version": 1
+  },
+  {
+    "accuracy": "uncalibrated; no laboratory/astronomical identification claim",
+    "availability": "experimental",
+    "basis": "sto-3g",
+    "charges": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "citation": "Native PySCF 2.14.0 unrestricted implementation; method and D4 references retained in authentic engine artifacts.",
+    "constraints": "none",
+    "density_fitting": false,
+    "derivatives": {
+      "gradient": "analytic",
+      "hessian": "unsupported"
+    },
+    "dispersion": "d4",
+    "dispersion_version": "3.7.0",
+    "elements": [
+      "H",
+      "He",
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "N",
+      "O",
+      "F",
+      "Ne"
+    ],
+    "engine": "PySCF",
+    "engine_version": "2.14.0",
+    "frozen_core": false,
+    "geometry_method_equals_property_method": true,
+    "harmonic_external_residual_relative_tolerance": 0.0001,
+    "id": "uks-b3lyp-d4-sto-3g-open-shell-validation",
+    "label": "UKS B3LYP-D4 / STO-3G local state validation",
+    "local_validation_only": true,
+    "lowest_electronic_state_certified": false,
+    "matrix_refs": [],
+    "max_atoms": 12,
+    "method": "b3lyp",
+    "method_family": null,
+    "minimum_established": false,
+    "multiplicities": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "numerical": {
+      "check_stability": true,
+      "dft_grid_level": 4,
+      "scf_energy_tolerance": 1e-11,
+      "scf_gradient_tolerance": 1e-07,
+      "scf_max_cycle": 150,
+      "spin_contamination_tolerance": 0.1,
+      "stability_nroots": 3,
+      "stability_tolerance": 0.0001
+    },
+    "optimizer": "geomeTRIC",
+    "optimizer_version": "1.1.1",
+    "products": [
+      "geometry"
+    ],
+    "reason": "Genuine bounded unrestricted local validation of the requested electron count and M_S sector. Native spin contamination and reference stability are retained. No exact-spin term, lowest-state, Hessian, minimum, spectroscopy or experimental-accuracy qualification.",
+    "recipe_sha256": "d5dd912001a25af5cc37dc1b7decfab5cf872c874ea1917272ad5f77e90852f6",
+    "reference": "unrestricted",
+    "relativity": "none",
+    "runnable": true,
+    "solvent": null,
+    "spin_projection_applied": false,
+    "ui_visible": false,
+    "version": 1
+  }
+]
+=== 5) cochem-geom ===
+{
+  "json_report": "/workspaces/CoChem-BASE/e2e_logs/geom_h2o/h2o_t_geom_01_comparison.json",
+  "latex_report": "/workspaces/CoChem-BASE/e2e_logs/geom_h2o/h2o_t_geom_01_comparison.tex"
+}
+=== 6a) cochem-scribe render-geom ===
+{
+  "schema_version": "cochem.scribe.geom-figure-receipt/1",
+  "renderer": "render_geom_comparison",
+  "molecule": "H2O",
+  "symmetry": "C2v",
+  "source_comparison_json": "e2e_logs/geom_h2o/h2o_t_geom_01_comparison.json",
+  "source_comparison_sha256": "0ca5d34097b5497f419d22a4dcacc00e0c92c973c93d4b85be48aa10308ebdff",
+  "upstream_provenance": {
+    "orca_ccsd_output_sha256": "PENDING",
+    "pyscf_ccsd_output_sha256": "PENDING",
+    "experimental_source_doi": "10.1021/jp511432m"
+  },
+  "r_e_se_status": "PENDING",
+  "strict": false,
+  "verified_columns": [
+    "r_s_kraitchman",
+    "r_0_weighted_fit"
+  ],
+  "pending_columns": [
+    "r_e_ccsd_cc_pvtz_orca",
+    "r_e_ccsd_cc_pvdz_pyscf",
+    "r_e_se"
+  ],
+  "columns": [
+    {
+      "key": "r_e_ccsd_cc_pvtz_orca",
+      "label": "r_e\nORCA CCSD\ncc-pVTZ",
+      "status": "PENDING",
+      "bond_angstrom": null,
+      "bond_uncertainty_angstrom": null,
+      "angle_deg": null,
+      "angle_uncertainty_deg": null,
+      "note": null
+    },
+    {
+      "key": "r_e_ccsd_cc_pvdz_pyscf",
+      "label": "r_e\nPySCF CCSD\ncc-pVDZ",
+      "status": "PENDING",
+      "bond_angstrom": null,
+      "bond_uncertainty_angstrom": null,
+      "angle_deg": null,
+      "angle_uncertainty_deg": null,
+      "note": null
+    },
+    {
+      "key": "r_s_kraitchman",
+      "label": "r_s\nKraitchman\n(\u00b1\u03c3_Costain)",
+      "status": "VERIFIED",
+      "bond_angstrom": 0.9655924392492925,
+      "bond_uncertainty_angstrom": 0.014362905000733709,
+      "angle_deg": 103.45035370004554,
+      "angle_uncertainty_deg": 2.152490842271258,
+      "note": null
+    },
+    {
+      "key": "r_0_weighted_fit",
+      "label": "r_0\nWeighted Fit\n(\u00b1\u03c3_scaled)",
+      "status": "VERIFIED",
+      "bond_angstrom": 0.9574701681792704,
+      "bond_uncertainty_angstrom": 0.0011910091467134932,
+      "angle_deg": 104.98392669087089,
+      "angle_uncertainty_deg": 0.16425686130246334,
+      "note": null
+    },
+    {
+      "key": "r_e_se",
+      "label": "r_e^SE\nSemi-Exp.\n(requires \u0394B_vib)",
+      "status": "PENDING",
+      "bond_angstrom": null,
+      "bond_uncertainty_angstrom": null,
+      "angle_deg": null,
+      "angle_uncertainty_deg": null,
+      "note": "Semi-experimental equilibrium structure r_e^SE requires verified isotope-specific anharmonic vibrational corrections Delta_B_vib (B_e^SE = B_0^exp - Delta_B_vib); never equated with B_0 or r_0."
+    }
+  ],
+  "outputs": {
+    "png": {
+      "path": "e2e_logs/h2o_geom.png",
+      "bytes": 451586,
+      "sha256": "4c0a2dff2d96a32bfab84777daf84b8aa69f2c7453e4926ba052bf0981f6d7a4"
+    },
+    "pdf": {
+      "path": "e2e_logs/h2o_geom.pdf",
+      "bytes": 48566,
+      "sha256": "99d4b854937876ae17518dd6d466f3a9c9e2c0f5f06e6f37307c348f0ea4e37b"
+    }
+  }
+}
+SCRIBE_NORMAL_EXIT=0
+=== 6b) cochem-scribe render-geom --strict ===
+Traceback (most recent call last):
+  File "/home/vscode/CoChem_Artifacts/bin/cochem-scribe", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/vscode/CoChem_Artifacts/ui-env/lib/python3.12/site-packages/cochem_scribe/cli.py", line 90, in main
+    receipt = render_geom_comparison(
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/CoChem_Artifacts/ui-env/lib/python3.12/site-packages/cochem_scribe/renderers.py", line 207, in render_geom_comparison
+    raise ValueError(
+ValueError: Column 'r_e_ccsd_cc_pvtz_orca' has status 'PENDING'; render_geom_comparison refuses to plot unverified structural columns.
+SCRIBE_STRICT_EXIT=1
+=== 7) ls & sentinel ===
+ls: cannot access 'e2e_logs/h2o_strict.*': No such file or directory
+-rw-rw-rw- 1 vscode vscode  48K Nov 29 03:56 e2e_logs/h2o_geom.pdf
+-rw-rw-rw- 1 vscode vscode 442K Nov 29 03:56 e2e_logs/h2o_geom.png
+{
+  "schema": "cochem.devcontainer-setup-sentinel/1",
+  "repo_head": "d149930e1b6c3dd1a7012a2d92fd37ea2af29761",
+  "ui_python": "/home/vscode/CoChem_Artifacts/ui-env/bin/python",
+  "completed_at_utc": "2026-11-29T03:45:26Z"
+}
