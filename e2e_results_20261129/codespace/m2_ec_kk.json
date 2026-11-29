@@ -1,0 +1,56 @@
+{
+  "schema": "cochem.kk-atr-correction/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "input_mode": "absorbance",
+  "kk_method": "fft",
+  "n_crystal": 2.417,
+  "angle_deg": 45.0,
+  "n_inf": 1.4158,
+  "phi_inf_rad": -1.021184483792286,
+  "iterations": 1,
+  "max_reflectance_residual": 1.2212453270876722e-15,
+  "n_points": 6801,
+  "wavenumber_min_cm1": 600.0,
+  "wavenumber_max_cm1": 4000.0,
+  "nu_max_atr_cm1": 1062.0,
+  "nu_max_kappa_cm1": 1800.5,
+  "delta_nu_cm1": 738.5,
+  "peak_table": [
+    {
+      "nu_kappa_cm1": 1800.5,
+      "kappa_peak": 1.212137,
+      "n_at_kappa_peak": 1.318369,
+      "nu_atr_cm1": 1761.5,
+      "atr_absorbance_peak": 1.324098,
+      "delta_nu_cm1": 39.0
+    },
+    {
+      "nu_kappa_cm1": 1169.5,
+      "kappa_peak": 1.016173,
+      "n_at_kappa_peak": 1.364877,
+      "nu_atr_cm1": 1153.5,
+      "atr_absorbance_peak": 1.018702,
+      "delta_nu_cm1": 16.0
+    },
+    {
+      "nu_kappa_cm1": 1078.0,
+      "kappa_peak": 0.880331,
+      "n_at_kappa_peak": 1.616404,
+      "nu_atr_cm1": 1062.0,
+      "atr_absorbance_peak": 1.365202,
+      "delta_nu_cm1": 16.0
+    },
+    {
+      "nu_kappa_cm1": 2985.5,
+      "kappa_peak": 0.065532,
+      "n_at_kappa_peak": 1.374915,
+      "nu_atr_cm1": 2984.0,
+      "atr_absorbance_peak": 0.098785,
+      "delta_nu_cm1": 1.5
+    }
+  ],
+  "input_path": "/workspaces/CoChem-BASE/data/ec_atr_sample.csv",
+  "input_sha256": "7f8f7b32821a602abfbf552e50b1c3ec49f0c7abc980344bff451dad7e73cd47",
+  "output_csv": "/workspaces/CoChem-BASE/e2e_logs/m2_ec_kk.csv",
+  "output_csv_sha256": "a7c2ab909688deca714f82d2915a06dbd20fd2fa0d5a550e11a159ab54653201"
+}

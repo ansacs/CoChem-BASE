@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "status": "PASSED",
+  "orca_version": "6.1.1",
+  "scf_converged": true,
+  "opt_converged": true,
+  "terminated_normally": true,
+  "slow_conv_detected": false,
+  "t1_diagnostic": 0.006523723,
+  "t1_threshold": 0.02,
+  "t1_status": "PASSED",
+  "d1_diagnostic": null,
+  "d1_threshold": 0.05,
+  "d1_status": "NOT_REPORTED",
+  "frozen_core_audit": null,
+  "spin_audit": null,
+  "findings": [],
+  "provenance_tag": "[M]"
+}

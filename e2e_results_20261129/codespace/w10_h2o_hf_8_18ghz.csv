@@ -1,0 +1,2 @@
+frequency_mhz,uncertainty_mhz,log10_intensity,degrees_of_freedom,lower_energy_cm1,upper_state_degeneracy,species_tag,j_upper,ka_upper,kc_upper,j_lower,ka_lower,kc_lower,constant_type
+14400.0,0.0001,-0.3252,3,0.0,3,91,1,0,1,0,0,0,Be

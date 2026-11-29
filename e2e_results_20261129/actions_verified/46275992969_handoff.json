@@ -1,0 +1,48 @@
+{
+  "attempt": "1",
+  "basis": "def2-TZVP",
+  "candidate_count": 1,
+  "charge": 0,
+  "collaborator_institution": "Tennessee Tech University",
+  "commit": "452a63ba15d5402c2a424ecbb8f16095f01708e4",
+  "course_id": "CHEM312",
+  "created_at_utc": "2026-11-29T16:08:33Z",
+  "ensemble_xyz": null,
+  "files_sha256": {
+    "gvpt2_plan.json": "41a0f7bc27b67194fc37d33c2947c820516dceff62d2ad89947d3bab67563f5c",
+    "gvpt2_shard_manifest.json": "a13f86d220c98613586c32b3784abe505b2cbb72e7828fd191d6a8394800884b",
+    "input.xyz": "207c8b5947cc5c2e086bd6b52f00445ba759b02c79fd7302a44f8b830ef13a91",
+    "normal_modes.json": "59b1a5bc786aa179f4882b20e921cc4c987b0a8250757d1b31fe0a820749033a",
+    "refined.xyz": "207c8b5947cc5c2e086bd6b52f00445ba759b02c79fd7302a44f8b830ef13a91"
+  },
+  "hessian_calculated": true,
+  "input_name": "ethylene_carbonate.xyz",
+  "length_unit": "angstrom",
+  "metadata": {
+    "completed_shards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "gvpt2_status": "COMPLETE",
+    "missing_shards": [],
+    "n_shards": 6
+  },
+  "method": "GVPT2-6Shard + B3LYP-D3BJ",
+  "multiplicity": 1,
+  "n_imaginary_modes": 0,
+  "primary_xyz": "refined.xyz",
+  "repository": "ansacs/CoChem-BASE",
+  "run_id": "46275992969",
+  "schema": "cochem.student-handoff/2",
+  "selected": "refined.xyz",
+  "solvation": "gas",
+  "solvent_name": null,
+  "starting_xyz": "input.xyz",
+  "student_id": "chem312_gvpt2_student",
+  "target_continuation": "workstation",
+  "workflow_type": "vpt2_anharmonic"
+}

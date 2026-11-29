@@ -1,0 +1,93 @@
+{
+  "schema": "cochem.kraitchman-rs/1",
+  "course_institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM490",
+  "created_at_utc": "2026-11-29T15:39:17Z",
+  "label": "H2O_HDO",
+  "requested_mode": "nonplanar",
+  "effective_mode": "nonplanar",
+  "mode_used": "nonplanar",
+  "conversion_constant_mhz_amu_a2": 505379.00914143614,
+  "mass": {
+    "parent_mass_amu": 18.010565,
+    "delta_mass_amu": 1.006277,
+    "reduced_mass_mu_amu": 0.9530298099182294
+  },
+  "parent": {
+    "rotational_constants_mhz": {
+      "A": 835840.3,
+      "B": 435351.7,
+      "C": 278139.8
+    },
+    "moments_of_inertia_amu_a2": {
+      "I_a": 0.6046358486680244,
+      "I_b": 1.1608522698807335,
+      "I_c": 1.81699637786982
+    },
+    "planar_moments_amu_a2": {
+      "P_a": 1.1866063995412646,
+      "P_b": 0.6303899783285554,
+      "P_c": -0.025754129660531033
+    },
+    "inertial_defect_amu_a2": 0.051508259321062067
+  },
+  "isotopologue": {
+    "rotational_constants_mhz": {
+      "A": 701931.5,
+      "B": 272912.6,
+      "C": 192055.2
+    },
+    "moments_of_inertia_amu_a2": {
+      "I_a": 0.7199833732229372,
+      "I_b": 1.8517980083786392,
+      "I_c": 2.6314258043595595
+    },
+    "planar_moments_amu_a2": {
+      "P_a": 1.8816202197576308,
+      "P_b": 0.7498055846019287,
+      "P_c": -0.02982221137899166
+    },
+    "inertial_defect_amu_a2": 0.05964442275798332
+  },
+  "deltas_amu_a2": {
+    "delta_I_a": 0.1153475245549127,
+    "delta_I_b": 0.6909457384979056,
+    "delta_I_c": 0.8144294264897396,
+    "delta_P_a": 0.6950138202163663,
+    "delta_P_b": 0.11941560627337333,
+    "delta_P_c": -0.0040680817184606255
+  },
+  "coordinates": {
+    "a": {
+      "axis": "a",
+      "rs_squared_angstrom2": 0.5746209114348596,
+      "imaginary": false,
+      "abs_rs_angstrom": 0.7580375395947483,
+      "costain_uncertainty_angstrom": 0.001978793821743854,
+      "in_plane_fixed": false,
+      "note": null
+    },
+    "b": {
+      "axis": "b",
+      "rs_squared_angstrom2": 0.2836170490463407,
+      "imaginary": false,
+      "abs_rs_angstrom": 0.5325570852465872,
+      "costain_uncertainty_angstrom": 0.0028165994623946516,
+      "in_plane_fixed": false,
+      "note": null
+    },
+    "c": {
+      "axis": "c",
+      "rs_squared_angstrom2": -0.00793785828312881,
+      "imaginary": true,
+      "abs_rs_angstrom": null,
+      "costain_uncertainty_angstrom": null,
+      "in_plane_fixed": false,
+      "note": "Costain imaginary coordinate (r_s^2 < 0): atom lies near a principal axis or symmetry plane where zero-point vibrational effects exceed the mass-shift term. abs_rs_angstrom is intentionally null (never fabricated as 0.0 or sqrt(|r_s^2|))."
+    }
+  },
+  "any_imaginary_coordinate": true,
+  "distance_from_com_angstrom": null,
+  "r_com_angstrom": null
+}

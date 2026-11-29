@@ -1,0 +1,18 @@
+{
+  "basis_family": "cc-pVnZ",
+  "cardinal_x": 3,
+  "cardinal_y": 4,
+  "scheme": "helgaker",
+  "alpha": 5.46,
+  "beta": 3.0,
+  "e_scf_x_eh": -76.05717,
+  "e_scf_y_eh": -76.064825,
+  "e_corr_x_eh": -0.275031,
+  "e_corr_y_eh": -0.290322,
+  "e_scf_cbs_eh": -76.06713148153501,
+  "e_corr_cbs_eh": -0.3014802972972973,
+  "e_total_cbs_eh": -76.36861177883232,
+  "delta_scf_eh": -0.0023064815350153367,
+  "delta_corr_eh": -0.011158297297297282,
+  "provenance_tag": "[D]"
+}

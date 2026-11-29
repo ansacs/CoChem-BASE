@@ -1,0 +1,46 @@
+{
+  "handoff_verify": {
+    "46275990582": {
+      "zip": "CoChem-chem312-ec_water_dimer-46275990582-1.zip",
+      "rc": 0,
+      "stdout": "{\n  \"attempt\": \"1\",\n  \"basis\": \"def2-TZVP\",\n  \"candidate_count\": 42,\n  \"charge\": 0,\n  \"collaborator_institution\": \"Tennessee Tech University\",\n  \"commit\": \"452a63ba15d5402c2a424ecbb8f16095f01708e4\",\n  \"course_id\": \"CHEM312\",\n  \"created_at_utc\": \"2026-11-29T15:41:43Z\",\n  \"ensemble_xyz\": \"crest_conformers.xyz\",\n  \"files_sha256\": {\n    \"bsse_counterpoise.json\": \"ac3195ba2a7147fd0af2f0567383aa360c6b9f",
+      "stderr": ""
+    },
+    "46275992969": {
+      "zip": "CoChem-chem312-ethylene_carbonate-46275992969-1.zip",
+      "rc": 0,
+      "stdout": "{\n  \"attempt\": \"1\",\n  \"basis\": \"def2-TZVP\",\n  \"candidate_count\": 1,\n  \"charge\": 0,\n  \"collaborator_institution\": \"Tennessee Tech University\",\n  \"commit\": \"452a63ba15d5402c2a424ecbb8f16095f01708e4\",\n  \"course_id\": \"CHEM312\",\n  \"created_at_utc\": \"2026-11-29T16:08:33Z\",\n  \"ensemble_xyz\": null,\n  \"files_sha256\": {\n    \"gvpt2_plan.json\": \"41a0f7bc27b67194fc37d33c2947c820516dceff62d2ad89947d3bab67563f5c",
+      "stderr": ""
+    },
+    "46275995297": {
+      "zip": "CoChem-chem312-chem312_team4_rxn-46275995297-1.zip",
+      "rc": 0,
+      "stdout": "{\n  \"attempt\": \"1\",\n  \"basis\": \"def2-TZVPP\",\n  \"candidate_count\": 5,\n  \"charge\": -1,\n  \"collaborator_institution\": \"Tennessee Tech University\",\n  \"commit\": \"452a63ba15d5402c2a424ecbb8f16095f01708e4\",\n  \"course_id\": \"CHEM312\",\n  \"created_at_utc\": \"2026-11-29T16:22:01Z\",\n  \"ensemble_xyz\": \"rxn_profile.xyz\",\n  \"files_sha256\": {\n    \"dft_stage.json\": \"a1756a181d4a1541b0605741137f0b30515b5099191296ffe4",
+      "stderr": ""
+    },
+    "46283834538": {
+      "zip": "CoChem-chem312-ethylene_carbonate-46283834538-1.zip",
+      "rc": 0,
+      "stdout": "{\n  \"attempt\": \"1\",\n  \"basis\": \"rotational_pickett\",\n  \"candidate_count\": 1,\n  \"charge\": 0,\n  \"collaborator_institution\": \"Tennessee Tech University\",\n  \"commit\": \"0bb6773fc8b89b85986cd7815a13d4bbb3eedd93\",\n  \"course_id\": \"CHEM312\",\n  \"created_at_utc\": \"2026-11-29T16:25:04Z\",\n  \"ensemble_xyz\": null,\n  \"files_sha256\": {\n    \"FactLedger.json\": \"7109101598bd163310496d7c5c7b219f14a8c9a729a6bab344f4baa",
+      "stderr": ""
+    }
+  },
+  "extracted_jsons": {
+    "46275990582:handoff.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275990582_handoff.json",
+    "46275990582:bsse_counterpoise.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275990582_bsse_counterpoise.json",
+    "46275992969:handoff.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275992969_handoff.json",
+    "46275992969:gvpt2_shard_manifest.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275992969_gvpt2_shard_manifest.json",
+    "46275992969:normal_modes.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275992969_normal_modes.json",
+    "46275995297:handoff.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275995297_handoff.json",
+    "46283834538:handoff.json": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46283834538_handoff.json"
+  },
+  "vdw_rc": 0,
+  "fact_ledger_verify": {
+    "verified": true,
+    "ledger_path": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\CHEM312_Full_FactLedger.json",
+    "ledger_content_sha256": "84c61fee8d405118f033330977028a357e8e9f6e69c15eb03d3162976d6f20d5",
+    "verified_artifact_count": 7,
+    "verified_claim_count": 0,
+    "pending_milestone_count": 2
+  }
+}

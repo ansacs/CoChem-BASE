@@ -1,0 +1,17 @@
+{
+  "source_path": "data/chem490_inputs/professor_orca_return_h2o_ccsd.out",
+  "orca_version": "6.1.1",
+  "final_single_point_energy_eh": -76.324556570992,
+  "scf_energy_eh": -76.05713391183889,
+  "correlation_energy_eh": -0.267422659,
+  "t1_diagnostic": 0.006523723,
+  "d1_diagnostic": null,
+  "scf_converged": true,
+  "scf_cycles": 2,
+  "opt_converged": true,
+  "terminated_normally": true,
+  "slow_conv_detected": false,
+  "n_single_points": 2,
+  "warnings": [],
+  "provenance_tag": "[M]"
+}

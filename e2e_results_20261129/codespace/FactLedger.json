@@ -1,0 +1,138 @@
+{
+  "schema": "cochem.fact-ledger/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "milestone_source": "chem312_default",
+  "project_label": "CHEM312_Dossier",
+  "created_at_utc": "2026-11-29T15:39:57Z",
+  "base_dir": null,
+  "levels": {
+    "L1_primary_artifacts": [],
+    "L2_derived_artifacts": [
+      {
+        "artifact_id": "L2-001",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/w6_orca_parse.json",
+        "sha256": "f535dd0516d3d9816dffd4e52b49a99a1672277e50b7998c529c804cf4eb96c1",
+        "size_bytes": 494,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-002",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/w6_cbs_helgaker.json",
+        "sha256": "983703fbc981c6fe8ee8ec4509a3085f6a0fcfdc7ec8094a55c555ccc1191fed",
+        "size_bytes": 466,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-003",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/w9_geom_h2o/h2o_t_geom_01_comparison.json",
+        "sha256": "fe2a202371a9f6139a4df7b425ca4477f78bfe8220504831b7925912dc270364",
+        "size_bytes": 14618,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-004",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/w9_h2o_hdo_kraitchman.json",
+        "sha256": "003cb8b0f91f8e230ba6b8f5ca4a553d682cb83a22fe2b253c655daefe9b53ee",
+        "size_bytes": 2813,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-005",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/w10_h2o_hf_8_18ghz.json",
+        "sha256": "a469b325591296af478fe6684a83cfd65f635806356dd42e1db3d0db062179c4",
+        "size_bytes": 952,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-006",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/m2_ec_kk.json",
+        "sha256": "729531d8c34e74d8bb20b45328781132c73cf22fe2047bbf79daa541509d81e3",
+        "size_bytes": 1631,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-007",
+        "tier": "L2",
+        "milestone": "M3_nci_gvpt2_fermi",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/m3_ec_fermi.json",
+        "sha256": "500d202fe1a568f0e1d650598fc373f9a4c1117522396080fb9d01297006ea2e",
+        "size_bytes": 1471,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-008",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "/workspaces/CoChem-BASE/e2e_logs/m4_hcooh_kraitchman.json",
+        "sha256": "5206bd0ebe80a328016b8a4998af951752c965c2a4b2434124393d2edc49c5b1",
+        "size_bytes": 2646,
+        "verified_on_disk": true
+      }
+    ],
+    "L3_milestones": [
+      {
+        "milestone": "M1_conformers",
+        "title": "M1 Conformer Ensemble & Handoff",
+        "status": "PENDING",
+        "evidence_artifact_ids": [],
+        "evidence_sha256": []
+      },
+      {
+        "milestone": "M2_kk_atr",
+        "title": "M2 Kramers-Kronig ATR-FTIR & Harmonic Comparison",
+        "status": "VERIFIED",
+        "evidence_artifact_ids": [
+          "L2-001",
+          "L2-002",
+          "L2-003",
+          "L2-004",
+          "L2-005",
+          "L2-006",
+          "L2-008"
+        ],
+        "evidence_sha256": [
+          "f535dd0516d3d9816dffd4e52b49a99a1672277e50b7998c529c804cf4eb96c1",
+          "983703fbc981c6fe8ee8ec4509a3085f6a0fcfdc7ec8094a55c555ccc1191fed",
+          "fe2a202371a9f6139a4df7b425ca4477f78bfe8220504831b7925912dc270364",
+          "003cb8b0f91f8e230ba6b8f5ca4a553d682cb83a22fe2b253c655daefe9b53ee",
+          "a469b325591296af478fe6684a83cfd65f635806356dd42e1db3d0db062179c4",
+          "729531d8c34e74d8bb20b45328781132c73cf22fe2047bbf79daa541509d81e3",
+          "5206bd0ebe80a328016b8a4998af951752c965c2a4b2434124393d2edc49c5b1"
+        ]
+      },
+      {
+        "milestone": "M3_nci_gvpt2_fermi",
+        "title": "M3 1:1 NCI/BSSE, 6-Shard GVPT2 & Fermi Deperturbation",
+        "status": "VERIFIED",
+        "evidence_artifact_ids": [
+          "L2-007"
+        ],
+        "evidence_sha256": [
+          "500d202fe1a568f0e1d650598fc373f9a4c1117522396080fb9d01297006ea2e"
+        ]
+      },
+      {
+        "milestone": "M4_spcat_8_18ghz",
+        "title": "M4 SPCAT 8-18 GHz Rotational Prediction & Dossier",
+        "status": "PENDING",
+        "evidence_artifact_ids": [],
+        "evidence_sha256": []
+      }
+    ],
+    "L3_claims": []
+  },
+  "ledger_content_sha256": "cafe64ed06b0f0367569424040d40275e16853e1e548c294bfafc4c143bd9c15"
+}

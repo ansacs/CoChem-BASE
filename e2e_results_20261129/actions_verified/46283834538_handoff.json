@@ -1,0 +1,57 @@
+{
+  "attempt": "1",
+  "basis": "rotational_pickett",
+  "candidate_count": 1,
+  "charge": 0,
+  "collaborator_institution": "Tennessee Tech University",
+  "commit": "0bb6773fc8b89b85986cd7815a13d4bbb3eedd93",
+  "course_id": "CHEM312",
+  "created_at_utc": "2026-11-29T16:25:04Z",
+  "ensemble_xyz": null,
+  "files_sha256": {
+    "FactLedger.json": "7109101598bd163310496d7c5c7b219f14a8c9a729a6bab344f4baa47d304788",
+    "FactLedger.md": "b4e13a4835aafeddc7bc1535a4438418939afd8b47b9b276df8569ef376ee555",
+    "input.xyz": "6f62121cff1cadab907ff8faa00c140cb6288bb7aa056ecd95285f482e128858",
+    "reference_geometry.xyz": "6f62121cff1cadab907ff8faa00c140cb6288bb7aa056ecd95285f482e128858",
+    "spcat_8_18ghz.cat": "f0a3405d39c5b8827cbdd6aaa52bc905899b5176a9ed9aa0e361ceff53f5a1ad",
+    "spcat_8_18ghz.int": "60510155604276c5e77bb7444fc14125ebb6f1aaa66c7552bc4594eb9c45326c",
+    "spcat_8_18ghz.out": "f3e8ba8fa04d83407f4e5fcdaf7805c5b345c05e15894028d45313286c50e34a",
+    "spcat_8_18ghz.var": "9999b163d4b22760e2da6270626d07171cf7af0518e2465b7043076be8b9ed61",
+    "spcat_8_18ghz_summary.json": "151d9d083d7cfaf069c6bff47004cd2dea728e6061b0cf893796e0e4f0683ca9",
+    "spcat_dossier.md": "a7c098a2e6e20528d4154062b461344c55754cbfb7d55da02e50112b7ee85dca"
+  },
+  "hessian_calculated": false,
+  "input_name": "ethylene_carbonate.xyz",
+  "length_unit": "angstrom",
+  "metadata": {
+    "band_ghz": [
+      8.0,
+      18.0
+    ],
+    "dossier_kind": "spcat_8_18ghz_prediction",
+    "engine": "calpgm_spcat",
+    "fact_ledger_sha256": "fba468b2f4fc6cc72dabc9b6fa527bafb19987c59e8dc4aee7511e015a2d0cfc",
+    "geometry_optimization_verified": false,
+    "partition_function_q_rot": 53.84029774621879,
+    "rotational_constants_mhz": [
+      7998.1062,
+      3811.3212,
+      2686.5409
+    ],
+    "t_rot_k": 2.0
+  },
+  "method": "SPCAT Watson A-reduction (B0)",
+  "multiplicity": 1,
+  "n_imaginary_modes": null,
+  "primary_xyz": "reference_geometry.xyz",
+  "repository": "ansacs/CoChem-BASE",
+  "run_id": "46283834538",
+  "schema": "cochem.student-handoff/2",
+  "selected": "reference_geometry.xyz",
+  "solvation": "gas",
+  "solvent_name": null,
+  "starting_xyz": "input.xyz",
+  "student_id": "chem312_spcat_student",
+  "target_continuation": "workstation",
+  "workflow_type": "geom_comparison"
+}

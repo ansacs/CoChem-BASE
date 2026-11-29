@@ -1,0 +1,36 @@
+{
+  "schema": "cochem.spcat-catalog/1",
+  "status": "COMPLETE",
+  "engine": "calpgm_spcat",
+  "collaborator_institution": "Tennessee Tech University",
+  "constant_type": "Be",
+  "temperature_k": 2.0,
+  "freq_min_ghz": 8.0,
+  "freq_max_ghz": 18.0,
+  "ray_asymmetry_kappa": -0.9994042595442586,
+  "n_transitions": 1,
+  "decks": {
+    "var": "scratch/spcat_9f3ce772/mol.var",
+    "int": "scratch/spcat_9f3ce772/mol.int",
+    "cat": "scratch/spcat_9f3ce772/mol.cat"
+  },
+  "output_csv": "/workspaces/CoChem-BASE/e2e_logs/w10_h2o_hf_8_18ghz.csv",
+  "transitions": [
+    {
+      "frequency_mhz": 14400.0,
+      "uncertainty_mhz": 0.0001,
+      "log10_intensity": -0.3252,
+      "degrees_of_freedom": 3,
+      "lower_energy_cm1": 0.0,
+      "upper_state_degeneracy": 3,
+      "species_tag": 91,
+      "j_upper": 1,
+      "ka_upper": 0,
+      "kc_upper": 1,
+      "j_lower": 0,
+      "ka_lower": 0,
+      "kc_lower": 0,
+      "constant_type": "Be"
+    }
+  ]
+}

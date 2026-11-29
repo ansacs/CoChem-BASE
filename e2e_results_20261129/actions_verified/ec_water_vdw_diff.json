@@ -1,0 +1,56 @@
+{
+  "schema": "cochem.vdw-titration-diff/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "created_at_utc": "2026-11-29T16:25:13Z",
+  "complex_label": "EC...H2O",
+  "counterpoise_bsse": {
+    "status": "COMPUTED",
+    "method": "wB97M-V",
+    "basis": "def2-TZVP",
+    "solvation": "gas",
+    "solvent_name": null,
+    "e_dimer_hartree": -418.8804582253924,
+    "e_monomer_a_hartree": -342.4387312955563,
+    "e_monomer_b_hartree": -76.42956684096708,
+    "e_monomer_a_dcbs_hartree": -342.4389640245332,
+    "e_monomer_b_dcbs_hartree": -76.43146787123251,
+    "delta_e_raw_hartree": -0.012160088868995444,
+    "delta_e_cp_hartree": -0.01002632962666894,
+    "bsse_hartree": 0.002133759242326505,
+    "delta_e_raw_kcal_mol": -7.6305709707438885,
+    "delta_e_cp_kcal_mol": -6.291616830814304,
+    "bsse_kcal_mol": 1.338954139929584,
+    "delta_e_raw_kj_mol": -31.926308941591085,
+    "delta_e_cp_kj_mol": -26.32412482012594,
+    "bsse_kj_mol": 5.602184121465144
+  },
+  "computed_ir_shift": {
+    "status": "PENDING",
+    "co_window_cm1": [
+      1650.0,
+      1850.0
+    ],
+    "nu_co_monomer_cm1": null,
+    "nu_co_dimer_cm1": null,
+    "delta_nu_co_cm1": null
+  },
+  "experimental_atr_shift": {
+    "status": "PENDING",
+    "kk_corrected": false,
+    "nu_co_monomer_cm1": "PENDING",
+    "nu_co_complex_cm1": "PENDING",
+    "delta_nu_co_cm1": "PENDING",
+    "exp_minus_calc_delta_nu_cm1": "PENDING"
+  },
+  "inputs_sha256": {
+    "bsse_json": {
+      "path": "C:\\Users\\ansac\\.gemini\\antigravity\\brain\\c3e5efce-eec5-4a26-8ad7-7d7c307393fa\\scratch\\actions_e2e_20261129\\verified_bundles\\46275990582_bsse_counterpoise.json",
+      "sha256": "ac3195ba2a7147fd0af2f0567383aa360c6b9fb782583ce6b9acd7f388f0ca9b"
+    }
+  },
+  "outputs_sha256": {
+    "output_csv": "d5b2e0223f75b3f1fc029ab63558adf2f6d1b207a9fed892eb710cc9875d94a4",
+    "output_md": "e7eeedb116fccc0cf66b106110fa91aca6412540b3fb73895514150e5b47235d"
+  }
+}

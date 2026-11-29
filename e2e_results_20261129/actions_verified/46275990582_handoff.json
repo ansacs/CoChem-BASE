@@ -1,0 +1,42 @@
+{
+  "attempt": "1",
+  "basis": "def2-TZVP",
+  "candidate_count": 42,
+  "charge": 0,
+  "collaborator_institution": "Tennessee Tech University",
+  "commit": "452a63ba15d5402c2a424ecbb8f16095f01708e4",
+  "course_id": "CHEM312",
+  "created_at_utc": "2026-11-29T15:41:43Z",
+  "ensemble_xyz": "crest_conformers.xyz",
+  "files_sha256": {
+    "bsse_counterpoise.json": "ac3195ba2a7147fd0af2f0567383aa360c6b9fb782583ce6b9acd7f388f0ca9b",
+    "crest.log": "828e74a391089940b1a16d5bc652e3c2a79c4a1026f4bcbf7a9ffbdf646fc83c",
+    "crest_conformers.xyz": "c499bef65a8f5abf72d60fc06b728c66c5c3b4ca7f9e4f771cc9059b275fd804",
+    "engines.json": "073feba4587723a9c416ed6433baa0f1a1818b9bf8b40615b7c56f50bba31117",
+    "input.xyz": "1ed10d2f9eadfdf5dda4ee85a9c53d2961618e7c39fea584a75398d968608176",
+    "pyscf.log": "48aa6d938239e9b31d67a9258652fedac2c68e740ea601a1d11c61799122a639",
+    "refined.xyz": "032f81def3385da10c237fada2ec02f8ec050119295172f55c317bb1fb09ed66"
+  },
+  "hessian_calculated": false,
+  "input_name": "ec_water_dimer.xyz",
+  "length_unit": "angstrom",
+  "metadata": {
+    "bsse_correction_kcal_mol": 1.338954139929584,
+    "e_int_counterpoise_kcal_mol": -6.291616830814304,
+    "energy_hartree": -418.8804582253924
+  },
+  "method": "CREST-NCI + wB97M-V",
+  "multiplicity": 1,
+  "n_imaginary_modes": null,
+  "primary_xyz": "refined.xyz",
+  "repository": "ansacs/CoChem-BASE",
+  "run_id": "46275990582",
+  "schema": "cochem.student-handoff/2",
+  "selected": "refined.xyz",
+  "solvation": "gas",
+  "solvent_name": null,
+  "starting_xyz": "input.xyz",
+  "student_id": "chem312_nci_student",
+  "target_continuation": "workstation",
+  "workflow_type": "nci_dimer"
+}

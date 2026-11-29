@@ -1,0 +1,37 @@
+{
+  "basis": "def2-TZVP",
+  "bsse_correction_kcal_mol": 1.338954139929584,
+  "dimer_opt_method": "r2SCAN-D4/def2-TZVP",
+  "dipole_cartesian_debye": [
+    -3.1142701578025163,
+    2.004340835456389,
+    -0.0024161258910105035
+  ],
+  "dipole_principal_debye": {
+    "mu_a": 3.1652737805100144,
+    "mu_b": 1.9227830288101053,
+    "mu_c": 0.0037358609885445393,
+    "mu_total": 3.703520843484163
+  },
+  "e_dimer_hartree": -418.8804582253924,
+  "e_dimer_opt_hartree": -418.8040079551111,
+  "e_int_counterpoise_kcal_mol": -6.291616830814304,
+  "e_int_raw_kcal_mol": -7.6305709707438885,
+  "e_monomer_a_dcbs_hartree": -342.4389640245332,
+  "e_monomer_a_hartree": -342.4387312955563,
+  "e_monomer_b_dcbs_hartree": -76.43146787123251,
+  "e_monomer_b_hartree": -76.42956684096708,
+  "method": "wB97M-V",
+  "moments_of_inertia_amu_ang2": [
+    172.03875176207848,
+    197.44303470928352,
+    247.94161971006184
+  ],
+  "rotational_constants_mhz": {
+    "A_e": 2937.588425768838,
+    "B_e": 2559.6195211653003,
+    "C_e": 2038.2985581484083
+  },
+  "solvation": "gas",
+  "solvent_name": null
+}
