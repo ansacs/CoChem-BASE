@@ -1,0 +1,27 @@
+{
+  "schema": "cochem.purity-efactor-card/1",
+  "home_institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "team_id": "TEAM_99",
+  "card_kind": "purity_card_2",
+  "created_at_utc": "2026-12-21T23:46:38Z",
+  "green_metrics": {
+    "product_mass_g": 0.327,
+    "total_input_mass_g": 1.0031,
+    "waste_mass_g": 0.6761,
+    "e_factor": 2.0676
+  },
+  "analytical_purity": {
+    "gcms_site": "CU_or_TTU_Split_GCMS",
+    "gcms_area_purity_pct": 98.2,
+    "solvent_wash_lock": "SYNTHETIC_QM_DERIVED_TOOL_TEST_NOT_EXPERIMENTAL__HPLC_MeOH",
+    "sieve_polished_water_ppm": 34.0,
+    "passes_ftmw_50ppm_dry_gate": true,
+    "parent_ion_mz": 86.037,
+    "isotopologue_ion_mz": 87.043,
+    "observed_delta_mz": 1.006,
+    "isotopologue_shift_verified": true
+  },
+  "card_sha256": "77659e705500663b58d14bd17bd78caf23b7f7e23fe46ee451e7c0dd609f3828"
+}
