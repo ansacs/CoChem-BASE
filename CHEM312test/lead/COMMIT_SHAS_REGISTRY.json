@@ -1,0 +1,52 @@
+{
+  "schema": "cochem.team-pillar-commit-registry/1",
+  "team_id": "TEAM_99",
+  "repo": "ansacs/CoChem-BASE",
+  "branch": "main",
+  "distinct_shas_verified": true,
+  "commits": {
+    "CHEM312test_S1_Pillar_4_1_7": {
+      "handle": "CHEM312test_S1",
+      "pillars": [
+        "PILLAR-4-LITERATURE",
+        "PILLAR-1-SYNTHESIS",
+        "PILLAR-7-SAFETY-GREEN-QA"
+      ],
+      "sha": "a0e666111125eae37748ccf0808a46997df7521c"
+    },
+    "CHEM312test_S2_WebUI_Pillar_5_Monomer": {
+      "handle": "CHEM312test_S2",
+      "pillars": [
+        "PILLAR-5-COMPUTATIONAL"
+      ],
+      "scope": "examples/student_inputs/CHEM312test_allyl_formate.xyz",
+      "sha": "da6c9fdb53bbae691f3dadb2c46c2d14f84280b1"
+    },
+    "CHEM312test_S2_OptionB_Pillar_5_Dimer": {
+      "handle": "CHEM312test_S2",
+      "pillars": [
+        "PILLAR-5-COMPUTATIONAL"
+      ],
+      "scope": "allyl_formate_h2o_dimer",
+      "sha": "357ff96ecc7678e95c81f8bfbba9589c53a5d565"
+    },
+    "CHEM312test_S3_OptionB_Pillar_3_5_8_NAS_AILog": {
+      "handle": "CHEM312test_S3",
+      "pillars": [
+        "PILLAR-3-SPECTROSCOPY",
+        "PILLAR-5-COMPUTATIONAL",
+        "PILLAR-8-PROVENANCE-ARCHIVAL"
+      ],
+      "scope": "NAS R/Int_tet/P + AI_Usage_Log.md",
+      "sha": "1c802314a051713f120946ac8ab2103b563b63e7"
+    },
+    "CHEM312test_SeatL_Governance_TargetCard": {
+      "handle": "CHEM312test_SeatL",
+      "pillars": [
+        "PILLAR-8-PROVENANCE-ARCHIVAL"
+      ],
+      "scope": "TEAM_99_TargetCard.json + TEAM_CHARTER_8PILLAR.md + UX_FRICTION_LOG.md",
+      "sha": "c6a9e9dcf165ead2a758e268c37e023f987ea25f"
+    }
+  }
+}
