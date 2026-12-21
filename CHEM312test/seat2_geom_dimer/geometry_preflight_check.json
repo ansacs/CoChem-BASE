@@ -1,0 +1,136 @@
+{
+  "schema": "cochem.seat2-geometry-preflight/1",
+  "team_id": "TEAM_99",
+  "team_slug": "CHEM312test",
+  "seat": "CHEM312test_S2",
+  "generator": {
+    "engine": "RDKit",
+    "rdkit_version": "2025.09.6",
+    "conformer_method": "ETKDGv3",
+    "forcefield": "MMFF94",
+    "seed": 20261221
+  },
+  "monomer": {
+    "path": "CHEM312test/seat2_geom_dimer/CHEM312test_allyl_formate.xyz",
+    "n_atoms": 12,
+    "hill_formula": "C4H6O2",
+    "element_counts": {
+      "C": 4,
+      "H": 6,
+      "O": 2
+    },
+    "charge": 0,
+    "multiplicity": 1,
+    "min_r_ij_A": 1.0858,
+    "min_r_ij_pair_0idx": [
+      0,
+      6
+    ],
+    "max_heavy_mst_edge_A": 1.4979,
+    "pure_lf": true,
+    "zero_at_sign": true,
+    "canonical_smiles": "C=CCOC=O",
+    "inchikey_full": "ZHHZHHSFKCANOC-UHFFFAOYSA-N",
+    "inchikey_14": "ZHHZHHSFKCANOC",
+    "mmff94_conformer_id": 107,
+    "mmff94_energy_kcal_mol": -7.1865,
+    "dihedrals": {
+      "O_carbonyl_C_O_C_deg": 0.47,
+      "C_carbonyl_O_C_C_deg": 179.67,
+      "O_ester_C_C_C_deg": -122.66
+    },
+    "heavy_atom_bonds": [
+      {
+        "atoms_0idx": [
+          0,
+          1
+        ],
+        "symbols": [
+          "C",
+          "C"
+        ],
+        "bond_type": "DOUBLE",
+        "length_A": 1.3397
+      },
+      {
+        "atoms_0idx": [
+          1,
+          2
+        ],
+        "symbols": [
+          "C",
+          "C"
+        ],
+        "bond_type": "SINGLE",
+        "length_A": 1.4979
+      },
+      {
+        "atoms_0idx": [
+          2,
+          3
+        ],
+        "symbols": [
+          "C",
+          "O"
+        ],
+        "bond_type": "SINGLE",
+        "length_A": 1.4296
+      },
+      {
+        "atoms_0idx": [
+          3,
+          4
+        ],
+        "symbols": [
+          "O",
+          "C"
+        ],
+        "bond_type": "SINGLE",
+        "length_A": 1.3542
+      },
+      {
+        "atoms_0idx": [
+          4,
+          5
+        ],
+        "symbols": [
+          "C",
+          "O"
+        ],
+        "bond_type": "DOUBLE",
+        "length_A": 1.2203
+      }
+    ],
+    "connectivity_matches_C_eq_CCOC_eq_O": true
+  },
+  "dimer": {
+    "path": "CHEM312test/seat2_geom_dimer/CHEM312test_allyl_formate_h2o_dimer.xyz",
+    "n_atoms": 15,
+    "hill_formula": "C4H8O3",
+    "element_counts": {
+      "C": 4,
+      "H": 8,
+      "O": 3
+    },
+    "charge": 0,
+    "multiplicity": 1,
+    "min_r_ij_A": 0.9688,
+    "min_r_ij_pair_0idx": [
+      12,
+      13
+    ],
+    "max_heavy_mst_edge_A": 2.8543,
+    "pure_lf": true,
+    "zero_at_sign": true,
+    "monomer_a_atoms": 12,
+    "monomer_b_atoms": 3,
+    "monomer_b_species": "H2O",
+    "monomer_a_exact_match_max_abs_diff_A": 0.0,
+    "hbond_geometry": {
+      "d_Ow_Ocarbonyl_A": 2.8543,
+      "d_Hw_Ocarbonyl_A": 1.8856,
+      "angle_Ow_Hw_Ocarbonyl_deg": 179.58
+    }
+  },
+  "all_checks_passed": true
+}
