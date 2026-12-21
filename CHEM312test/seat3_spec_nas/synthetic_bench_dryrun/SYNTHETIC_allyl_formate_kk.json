@@ -1,0 +1,65 @@
+{
+  "schema": "cochem.kk-atr-correction/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "input_mode": "absorbance",
+  "kk_method": "fft",
+  "n_crystal": 2.417,
+  "angle_deg": 45.0,
+  "n_inf": 1.395,
+  "phi_inf_rad": -1.0477626774100814,
+  "iterations": 1,
+  "max_reflectance_residual": 1.2212453270876722e-15,
+  "n_points": 7201,
+  "wavenumber_min_cm1": 400.0,
+  "wavenumber_max_cm1": 4000.0,
+  "nu_max_atr_cm1": 1730.0,
+  "nu_max_kappa_cm1": 1732.5,
+  "delta_nu_cm1": 2.5,
+  "peak_table": [
+    {
+      "nu_kappa_cm1": 1732.5,
+      "kappa_peak": 0.275669,
+      "n_at_kappa_peak": 1.373445,
+      "nu_atr_cm1": 1730.0,
+      "atr_absorbance_peak": 0.384027,
+      "delta_nu_cm1": 2.5
+    },
+    {
+      "nu_kappa_cm1": 1186.0,
+      "kappa_peak": 0.219895,
+      "n_at_kappa_peak": 1.394934,
+      "nu_atr_cm1": 1182.5,
+      "atr_absorbance_peak": 0.338554,
+      "delta_nu_cm1": 3.5
+    },
+    {
+      "nu_kappa_cm1": 1708.5,
+      "kappa_peak": 0.097531,
+      "n_at_kappa_peak": 1.450911,
+      "nu_atr_cm1": 1707.5,
+      "atr_absorbance_peak": 0.178997,
+      "delta_nu_cm1": 1.0
+    },
+    {
+      "nu_kappa_cm1": 1648.0,
+      "kappa_peak": 0.064198,
+      "n_at_kappa_peak": 1.41962,
+      "nu_atr_cm1": 1647.5,
+      "atr_absorbance_peak": 0.109206,
+      "delta_nu_cm1": 0.5
+    },
+    {
+      "nu_kappa_cm1": 2950.0,
+      "kappa_peak": 0.017506,
+      "n_at_kappa_peak": 1.390625,
+      "nu_atr_cm1": 2949.5,
+      "atr_absorbance_peak": 0.027815,
+      "delta_nu_cm1": 0.5
+    }
+  ],
+  "input_path": "D:\\__CoChem\\tmp_e2e\\ansacs_CoChem-BASE\\CHEM312test\\seat3_spec_nas\\synthetic_bench_dryrun\\SYNTHETIC_allyl_formate_diamond_atr.csv",
+  "input_sha256": "9ce03d20a87b9d0138e073c4d76b3b5c15fd56840d0b7b590fd4f468b113f702",
+  "output_csv": "D:\\__CoChem\\tmp_e2e\\ansacs_CoChem-BASE\\CHEM312test\\seat3_spec_nas\\synthetic_bench_dryrun\\SYNTHETIC_allyl_formate_kk.csv",
+  "output_csv_sha256": "53085a07bf72a4f437e84b3455979b537d0e01a4f5692c808ae33925b47ee8ed",
+  "output_csv_sha256_raw_windows_crlf": "f204b576beebcbb90885586605e5ef497fccec4ae670e12f0848743f017c82b2"
+}
