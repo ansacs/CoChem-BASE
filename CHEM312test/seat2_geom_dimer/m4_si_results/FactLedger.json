@@ -1,0 +1,209 @@
+{
+  "schema": "cochem.fact-ledger/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "milestone_source": "chem312_default",
+  "project_label": "CHEM312test_TEAM_99_AllylFormate_M1_M4",
+  "created_at_utc": "2026-12-22T05:47:06Z",
+  "base_dir": null,
+  "levels": {
+    "L1_primary_artifacts": [
+      {
+        "artifact_id": "L1-003",
+        "tier": "L1",
+        "milestone": "M1_conformers",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m1_refined.xyz",
+        "sha256": "4ac191928d362c127e12a95c4042c5a74457c28dd8c7ae7b67efa0947658f7a2",
+        "size_bytes": 666,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L1-005",
+        "tier": "L1",
+        "milestone": "M3_nci_gvpt2_fermi",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m3_bsse_counterpoise.json",
+        "sha256": "596ff78123df7f2280565fffe7b41cfa85902f62d2271b98015dcf475fb7c28d",
+        "size_bytes": 3335,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L1-006",
+        "tier": "L1",
+        "milestone": "M1_conformers",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m3_dimer_refined.xyz",
+        "sha256": "4f7f511932ff2495fdeef1e2e70b2dc18330f22b2a0a82439fca32885b3b5c25",
+        "size_bytes": 807,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L1-007",
+        "tier": "L1",
+        "milestone": "M3_nci_gvpt2_fermi",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m3_gvpt2_shard_manifest.json",
+        "sha256": "68dd1f7b8dcc016f24df4afffd7da61d073513cf0269074d7a19a4b2813d3c36",
+        "size_bytes": 89895,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L1-008",
+        "tier": "L1",
+        "milestone": "M4_spcat_8_18ghz",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m4_spcat_8_18ghz.cat",
+        "sha256": "bcf708ce5a21b1b216b5f17213e964cc67007d4fd596aaf0859fcde452fbc7e2",
+        "size_bytes": 19278,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L1-009",
+        "tier": "L1",
+        "milestone": "M4_spcat_8_18ghz",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m4_spcat_8_18ghz.int",
+        "sha256": "aa98cc5cbe5eb180ba166d69cf4f7bb3da913a1453a941066d19647a46343307",
+        "size_bytes": 182,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L1-010",
+        "tier": "L1",
+        "milestone": "M4_spcat_8_18ghz",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m4_spcat_8_18ghz.var",
+        "sha256": "a13a6801a95551011e67dcfae7b28688961caef144fc5e96b7452bf569622d68",
+        "size_bytes": 538,
+        "verified_on_disk": true
+      }
+    ],
+    "L2_derived_artifacts": [
+      {
+        "artifact_id": "L2-001",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m1_boltzmann_summary.json",
+        "sha256": "aad301ebdffbd722687fe292bb0b112884009a7e5830755a7d5675f8dc0be390",
+        "size_bytes": 8122,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-002",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m1_pyscf.json",
+        "sha256": "8846419b86f415c061425b496580eabc1e69aa6e2617cf94b68b8da673720ff4",
+        "size_bytes": 4438,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-004",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m2_kraitchman_re_check.json",
+        "sha256": "0aa769948884d1abd4d724796bab4d19555486627cbe4edd6d256bce9905254e",
+        "size_bytes": 2668,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-011",
+        "tier": "L2",
+        "milestone": "M4_spcat_8_18ghz",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/m4_spcat_8_18ghz_summary.json",
+        "sha256": "ba5759a177257e13840ad3f560861808ba807e94c3834fb525e71bf91e5c3773",
+        "size_bytes": 754,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-012",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/TEAM_99_TargetCard.json",
+        "sha256": "391d3eb4fc9356978a8ecf5b945b8fc0e6292fe306f79b1752f11aa4087cb44d",
+        "size_bytes": 3470,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-013",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/vdw_diff.json",
+        "sha256": "cb9dab97bc10aadd7089fcb9c1645e97f39299157120059e3ebd9447545bdef5",
+        "size_bytes": 2739,
+        "verified_on_disk": true
+      },
+      {
+        "artifact_id": "L2-014",
+        "tier": "L2",
+        "milestone": "M2_kk_atr",
+        "path": "D:/__CoChem/e2e_chem312test/ansacs_CoChem-BASE/CHEM312test/seat2_geom_dimer/m4_si_results/w10_rxn_manifest.json",
+        "sha256": "b960236f2b0ffbb03691da374a5070084ee5ade68d134724e7e77826da42e280",
+        "size_bytes": 1577,
+        "verified_on_disk": true
+      }
+    ],
+    "L3_milestones": [
+      {
+        "milestone": "M1_conformers",
+        "title": "M1 Conformer Ensemble & Handoff",
+        "status": "VERIFIED",
+        "evidence_artifact_ids": [
+          "L1-003",
+          "L1-006"
+        ],
+        "evidence_sha256": [
+          "4ac191928d362c127e12a95c4042c5a74457c28dd8c7ae7b67efa0947658f7a2",
+          "4f7f511932ff2495fdeef1e2e70b2dc18330f22b2a0a82439fca32885b3b5c25"
+        ]
+      },
+      {
+        "milestone": "M2_kk_atr",
+        "title": "M2 Kramers-Kronig ATR-FTIR & Harmonic Comparison",
+        "status": "VERIFIED",
+        "evidence_artifact_ids": [
+          "L2-001",
+          "L2-002",
+          "L2-004",
+          "L2-012",
+          "L2-013",
+          "L2-014"
+        ],
+        "evidence_sha256": [
+          "aad301ebdffbd722687fe292bb0b112884009a7e5830755a7d5675f8dc0be390",
+          "8846419b86f415c061425b496580eabc1e69aa6e2617cf94b68b8da673720ff4",
+          "0aa769948884d1abd4d724796bab4d19555486627cbe4edd6d256bce9905254e",
+          "391d3eb4fc9356978a8ecf5b945b8fc0e6292fe306f79b1752f11aa4087cb44d",
+          "cb9dab97bc10aadd7089fcb9c1645e97f39299157120059e3ebd9447545bdef5",
+          "b960236f2b0ffbb03691da374a5070084ee5ade68d134724e7e77826da42e280"
+        ]
+      },
+      {
+        "milestone": "M3_nci_gvpt2_fermi",
+        "title": "M3 1:1 NCI/BSSE, 6-Shard GVPT2 & Fermi Deperturbation",
+        "status": "VERIFIED",
+        "evidence_artifact_ids": [
+          "L1-005",
+          "L1-007"
+        ],
+        "evidence_sha256": [
+          "596ff78123df7f2280565fffe7b41cfa85902f62d2271b98015dcf475fb7c28d",
+          "68dd1f7b8dcc016f24df4afffd7da61d073513cf0269074d7a19a4b2813d3c36"
+        ]
+      },
+      {
+        "milestone": "M4_spcat_8_18ghz",
+        "title": "M4 SPCAT 8-18 GHz Rotational Prediction & Dossier",
+        "status": "VERIFIED",
+        "evidence_artifact_ids": [
+          "L1-008",
+          "L1-009",
+          "L1-010",
+          "L2-011"
+        ],
+        "evidence_sha256": [
+          "bcf708ce5a21b1b216b5f17213e964cc67007d4fd596aaf0859fcde452fbc7e2",
+          "aa98cc5cbe5eb180ba166d69cf4f7bb3da913a1453a941066d19647a46343307",
+          "a13a6801a95551011e67dcfae7b28688961caef144fc5e96b7452bf569622d68",
+          "ba5759a177257e13840ad3f560861808ba807e94c3834fb525e71bf91e5c3773"
+        ]
+      }
+    ],
+    "L3_claims": []
+  },
+  "ledger_content_sha256": "a5f19b846f779c93fb15bf417e0e7e065c17cf1ffcce3c1bfe48232361e00d04"
+}

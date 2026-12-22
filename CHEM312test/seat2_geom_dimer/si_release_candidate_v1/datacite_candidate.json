@@ -1,0 +1,13 @@
+{
+  "schema": "cochem.zenodo-zotero-candidate/1",
+  "team_id": "TEAM_99",
+  "created_at_utc": "2026-12-22T05:47:19Z",
+  "upload_type": "dataset",
+  "license": "CC-BY-4.0",
+  "home_institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "fact_ledger_verified": true,
+  "fact_ledger_sha256": "a5f19b846f779c93fb15bf417e0e7e065c17cf1ffcce3c1bfe48232361e00d04",
+  "artifact_count": 16,
+  "betterbibtex_citekey_stub": "klaassen2027_chem312_team_99_zenodo"
+}

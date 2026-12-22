@@ -1,0 +1,35 @@
+{
+  "schema": "cochem.spcat-8-18ghz-summary/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "engine": "calpgm_spcat",
+  "constant_type": "B0",
+  "watson_reduction": "A-reduction",
+  "t_rot_k": 2.0,
+  "partition_function_q_rot": 81.11882348811925,
+  "geometry_optimization_verified": false,
+  "primary_geometry_file": "reference_geometry.xyz",
+  "band_ghz": [
+    8.0,
+    18.0
+  ],
+  "rotational_constants_mhz": [
+    9424.933379,
+    2042.613308,
+    1847.968655
+  ],
+  "quartic_distortion_khz": [
+    1.83581,
+    -23.608497,
+    132.613295,
+    0.406877,
+    5.192377
+  ],
+  "ray_kappa": -0.9486219983620976,
+  "dipole_debye": [
+    1.401186,
+    1.315137,
+    0.159046
+  ],
+  "lines_in_8_18ghz_band": 130
+}

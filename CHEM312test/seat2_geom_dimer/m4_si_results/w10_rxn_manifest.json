@@ -1,0 +1,56 @@
+{
+  "schema": "cochem.rxn-export/1",
+  "home_institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "pathway_mode": "stepwise_5pt",
+  "charge": 0,
+  "multiplicity": 1,
+  "solvent_name": "acetonitrile",
+  "temp_k": 298.15,
+  "standard_state": "1M_solution",
+  "standard_state_shift_1atm_to_1M_kcal_mol": 1.8943284454941438,
+  "downstream_tier4b_method": "ORCA 7.0.0 DLPNO-CCSD(T1) TightPNO/2026 aug-cc-pVTZ + CPS(6/7) + SMD (Ruling 3b, GEK nugget >= 0.15 kcal/mol)",
+  "stationary_points": {
+    "R": {
+      "xyz_relpath": "rxn_export_v1/R.xyz",
+      "n_imag": 0,
+      "imag_freq_cm1": null,
+      "delta_g_1M_kcal_mol": "0.0000"
+    },
+    "TS1": {
+      "xyz_relpath": "rxn_export_v1/TS1.xyz",
+      "n_imag": 2,
+      "imag_freq_cm1": -1717.05,
+      "delta_g_1M_kcal_mol": "461.9735",
+      "active_atom_indices": [
+        13,
+        17
+      ],
+      "active_atom_indices_source": "hessian_imag_mode"
+    },
+    "Int_tet": {
+      "xyz_relpath": "rxn_export_v1/Int_tet.xyz",
+      "n_imag": 0,
+      "imag_freq_cm1": null,
+      "delta_g_1M_kcal_mol": "3.7790"
+    },
+    "TS2": {
+      "xyz_relpath": "rxn_export_v1/TS2.xyz",
+      "n_imag": 1,
+      "imag_freq_cm1": -25.87,
+      "delta_g_1M_kcal_mol": "5.2402",
+      "active_atom_indices": [
+        2,
+        10
+      ],
+      "active_atom_indices_source": "hessian_imag_mode"
+    },
+    "P": {
+      "xyz_relpath": "rxn_export_v1/P.xyz",
+      "n_imag": 1,
+      "imag_freq_cm1": -22.14,
+      "delta_g_1M_kcal_mol": "-4.0880"
+    }
+  }
+}
