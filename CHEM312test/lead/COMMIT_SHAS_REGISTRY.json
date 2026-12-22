@@ -115,6 +115,22 @@
       ],
       "scope": "UX-63..65 (04 BSSE default 180m timeout & UI recovery)",
       "sha": "3184a377f49591efac3eb71707af58c877d970bf"
+    },
+    "CHEM312test_S2_Wave4B_M3_BSSE_Titration": {
+      "handle": "CHEM312test_S2",
+      "pillars": [
+        "PILLAR-5-COMPUTATIONAL"
+      ],
+      "scope": "M3_Dimer_BSSE_and_Titration_Report.md + vdw_diff.{csv,json,md}",
+      "sha": "d43dad70ceb7a0d3922200c97d3fb03945881ecc"
+    },
+    "CHEM312test_SeatL_Wave4B_W11_G0_G5_Receipts": {
+      "handle": "CHEM312test_SeatL",
+      "pillars": [
+        "PILLAR-8-PROVENANCE-ARCHIVAL"
+      ],
+      "scope": "UX-66..68 + w11_g0_g5_receipt/ + COMMIT_SHAS_REGISTRY.json",
+      "sha": "64434f92d8c2a834948df9245f61ae38fc266f2f"
     }
   }
 }
