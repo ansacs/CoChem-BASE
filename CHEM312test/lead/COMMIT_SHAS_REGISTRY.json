@@ -47,6 +47,14 @@
       ],
       "scope": "TEAM_99_TargetCard.json + TEAM_CHARTER_8PILLAR.md + UX_FRICTION_LOG.md",
       "sha": "c6a9e9dcf165ead2a758e268c37e023f987ea25f"
+    },
+    "CHEM312test_S1_M1_Opt_TZVP_Geometry": {
+      "handle": "CHEM312test_S1",
+      "pillars": [
+        "PILLAR-5-COMPUTATIONAL"
+      ],
+      "scope": "examples/student_inputs/CHEM312test_allyl_formate_opt_tzvp.xyz",
+      "sha": "afbc825940129879823fa8eed325b15a1c5df819"
     }
   }
 }
