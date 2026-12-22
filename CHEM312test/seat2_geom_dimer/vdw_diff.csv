@@ -1,0 +1,16 @@
+metric,value,unit,status
+complex_label,AllylFormate...H2O,,METADATA
+delta_e_raw_kcal_mol,-8.504048,kcal/mol,COMPUTED
+delta_e_cp_kcal_mol,-7.778402,kcal/mol,COMPUTED
+delta_e_int_cp_kcal_mol,-7.778402,kcal/mol,COMPUTED
+bsse_kcal_mol,0.725646,kcal/mol,COMPUTED
+delta_e_def_a_kcal_mol,0.446970,kcal/mol,COMPUTED
+delta_e_def_b_kcal_mol,0.074549,kcal/mol,COMPUTED
+delta_e_def_total_kcal_mol,0.521519,kcal/mol,COMPUTED
+delta_e_bind_cp_kcal_mol,-7.256883,kcal/mol,COMPUTED
+computed_nu_co_monomer_cm1,PENDING,cm^-1,PENDING
+computed_nu_co_dimer_cm1,PENDING,cm^-1,PENDING
+computed_delta_nu_co_cm1,PENDING,cm^-1,PENDING
+experimental_nu_co_monomer_cm1,PENDING,cm^-1,PENDING
+experimental_nu_co_complex_cm1,PENDING,cm^-1,PENDING
+experimental_delta_nu_co_cm1,PENDING,cm^-1,PENDING

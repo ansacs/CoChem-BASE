@@ -1,0 +1,70 @@
+{
+  "schema": "cochem.vdw-titration-diff/1",
+  "collaborator_institution": "Tennessee Tech University",
+  "course_id": "CHEM312",
+  "created_at_utc": "2026-12-22T04:19:07Z",
+  "complex_label": "AllylFormate...H2O",
+  "counterpoise_bsse": {
+    "status": "COMPUTED",
+    "method": "wB97M-V",
+    "basis": "def2-TZVP",
+    "solvation": "gas",
+    "solvent_name": null,
+    "e_dimer_hartree": -382.9082090659593,
+    "e_monomer_a_hartree": -306.46515430610845,
+    "e_monomer_b_hartree": -76.42950269608207,
+    "e_monomer_a_dcbs_hartree": -306.4653696292185,
+    "e_monomer_b_dcbs_hartree": -76.43044376376415,
+    "e_monomer_a_relaxed_hartree": -306.4658665984706,
+    "e_monomer_b_relaxed_hartree": -76.42962149751565,
+    "delta_e_raw_hartree": -0.013552063768770495,
+    "delta_e_cp_hartree": -0.012395672976651895,
+    "delta_e_int_cp_hartree": -0.012395672976651895,
+    "bsse_hartree": 0.0011563907921186,
+    "delta_e_def_a_hartree": 0.0007122923621523114,
+    "delta_e_def_b_hartree": 0.00011880143358666828,
+    "delta_e_def_total_hartree": 0.0008310937957389797,
+    "delta_e_bind_cp_hartree": -0.011564579180912915,
+    "delta_e_raw_kcal_mol": -8.504048408010766,
+    "delta_e_cp_kcal_mol": -7.7784022302370115,
+    "delta_e_int_cp_kcal_mol": -7.7784022302370115,
+    "bsse_kcal_mol": 0.7256461777737544,
+    "delta_e_def_a_kcal_mol": 0.4469702055533601,
+    "delta_e_def_b_kcal_mol": 0.07454902510791252,
+    "delta_e_def_total_kcal_mol": 0.5215192306612726,
+    "delta_e_bind_cp_kcal_mol": -7.25688299957574,
+    "delta_e_raw_kj_mol": -35.58093853911555,
+    "delta_e_cp_kj_mol": -32.54483493131029,
+    "delta_e_int_cp_kj_mol": -32.54483493131029,
+    "bsse_kj_mol": 3.0361036078052606,
+    "delta_e_bind_cp_kj_mol": -30.362798470223616
+  },
+  "computed_ir_shift": {
+    "status": "PENDING",
+    "co_window_cm1": [
+      1650.0,
+      1850.0
+    ],
+    "nu_co_monomer_cm1": null,
+    "nu_co_dimer_cm1": null,
+    "delta_nu_co_cm1": null
+  },
+  "experimental_atr_shift": {
+    "status": "PENDING",
+    "kk_corrected": false,
+    "nu_co_monomer_cm1": "PENDING",
+    "nu_co_complex_cm1": "PENDING",
+    "delta_nu_co_cm1": "PENDING",
+    "exp_minus_calc_delta_nu_cm1": "PENDING"
+  },
+  "inputs_sha256": {
+    "bsse_json": {
+      "path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\seat2_geom_dimer\\m3_bsse_artifact\\staged\\7e30821b0d8e1fb42d87bd725372e8a7621e2fe9b032a195f5fce3f2a252fd8d\\bsse_counterpoise.json",
+      "sha256": "596ff78123df7f2280565fffe7b41cfa85902f62d2271b98015dcf475fb7c28d"
+    }
+  },
+  "outputs_sha256": {
+    "output_csv": "24f454fc6b09b991da68abf6aafb7c276cf7640c70eb9d50fb6e8bd243661a37",
+    "output_md": "2183e1638b5d65934c43e5ed3808792841634c29f2a36544ce971fb5f4993f65"
+  }
+}
