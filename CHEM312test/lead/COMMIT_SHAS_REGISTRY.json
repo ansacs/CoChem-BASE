@@ -55,6 +55,40 @@
       ],
       "scope": "examples/student_inputs/CHEM312test_allyl_formate_opt_tzvp.xyz",
       "sha": "afbc825940129879823fa8eed325b15a1c5df819"
+    },
+    "CHEM312test_S1_Wave3_M2_M3_Kraitchman_GVPT2": {
+      "handle": "CHEM312test_S1",
+      "pillars": [
+        "PILLAR-4-LITERATURE",
+        "PILLAR-5-COMPUTATIONAL"
+      ],
+      "scope": "M3_GVPT2_and_Kraitchman_Prep.md + m2_kraitchman_re_check.{json,md}",
+      "sha": "811f84ba374ae02f6b4f7cbb6bc44053c2cc5623"
+    },
+    "CHEM312test_S2_Wave3_M1_Boltzmann_Dedup_Audit": {
+      "handle": "CHEM312test_S2",
+      "pillars": [
+        "PILLAR-5-COMPUTATIONAL"
+      ],
+      "scope": "M1_Conformer_Boltzmann_and_Dipole_Report.md",
+      "sha": "eca9bbf3463cbac38a6b01790bfa5229c7c6dd7b"
+    },
+    "CHEM312test_S3_Wave3_M2_Harmonic_IR_ATR": {
+      "handle": "CHEM312test_S3",
+      "pillars": [
+        "PILLAR-3-SPECTROSCOPY",
+        "PILLAR-6-WRITING"
+      ],
+      "scope": "M2_Harmonic_IR_and_ATR_Comparison.md",
+      "sha": "8294eb5efb25f12562acf1f0886994ece6f52fda"
+    },
+    "CHEM312test_SeatL_Wave3_W03_G0_G5_Receipts": {
+      "handle": "CHEM312test_SeatL",
+      "pillars": [
+        "PILLAR-8-PROVENANCE-ARCHIVAL"
+      ],
+      "scope": "UX-50..57 + w03_g0_g5_receipt/ + COMMIT_SHAS_REGISTRY.json",
+      "sha": "e0b34a850b8d0e0c42b47d0c01eb083f1ae69fe0"
     }
   }
 }
