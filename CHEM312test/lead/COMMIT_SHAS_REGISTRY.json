@@ -89,6 +89,32 @@
       ],
       "scope": "UX-50..57 + w03_g0_g5_receipt/ + COMMIT_SHAS_REGISTRY.json",
       "sha": "e0b34a850b8d0e0c42b47d0c01eb083f1ae69fe0"
+    },
+    "CHEM312test_S3_Wave4A_W10_NAS_Report": {
+      "handle": "CHEM312test_S3",
+      "pillars": [
+        "PILLAR-3-SPECTROSCOPY",
+        "PILLAR-5-COMPUTATIONAL",
+        "PILLAR-6-WRITING"
+      ],
+      "scope": "M3_W10_NAS_Reaction_Profile_Report.md",
+      "sha": "3a5c6715ac8cdf9694f6f8f69309306ad2812b77"
+    },
+    "CHEM312test_SeatL_Wave4A_W10_G0_G5_Receipts": {
+      "handle": "CHEM312test_SeatL",
+      "pillars": [
+        "PILLAR-8-PROVENANCE-ARCHIVAL"
+      ],
+      "scope": "UX-58..62 + w10_g0_g5_receipt/ + COMMIT_SHAS_REGISTRY.json",
+      "sha": "265022f8d03fcf75d9f3b9031db9121a847ebe6a"
+    },
+    "CHEM312test_SeatL_UX63_65_BSSE_Timeout": {
+      "handle": "CHEM312test_SeatL",
+      "pillars": [
+        "PILLAR-8-PROVENANCE-ARCHIVAL"
+      ],
+      "scope": "UX-63..65 (04 BSSE default 180m timeout & UI recovery)",
+      "sha": "3184a377f49591efac3eb71707af58c877d970bf"
     }
   }
 }
