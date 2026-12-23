@@ -1,5 +1,5 @@
 24
-CHEM312test TEAM_99 Q=0 M=1 NAS TS2 (AIMNet2 Tier-1 converged -430.7 cm-1)
+CHEM312test TEAM_99 Q=0 M=1 NAS TS2 (-430.7 cm-1, connected_strict=True)
 C     -0.51576855     0.04721043    -0.35000712
 C     -1.77125735    -0.36657786    -0.45893894
 C     -2.31439857    -1.52351863     0.32334679

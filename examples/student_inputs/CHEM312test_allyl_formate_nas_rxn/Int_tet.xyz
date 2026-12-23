@@ -1,5 +1,5 @@
 24
-CHEM312test TEAM_99 Q=0 M=1 NAS Int_tet (TS2 reverse IRC endpoint)
+CHEM312test TEAM_99 Q=0 M=1 NAS Int_tet_B (TS2 rmsd=0.0000 A)
 C     -0.57738457     0.09787735    -0.40957332
 C     -1.82643889    -0.32728922    -0.52450914
 C     -2.39299106    -1.45822841     0.28891780
