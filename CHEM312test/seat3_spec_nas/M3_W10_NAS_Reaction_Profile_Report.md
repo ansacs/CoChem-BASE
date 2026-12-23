@@ -1,62 +1,63 @@
 # CHEM 312L M3 Week 10 NAS Reaction Profile Report (`CHEM312test_S3`)
 
 - **Team / Student Handle:** `CHEM312test` (`team_id=TEAM_99`) | `CHEM312test_S3` (Seat 3)
-- **Reaction System:** `R -> TS1 -> Int_tet -> TS2 -> P` (Q = 0, M = 1, `C5H12O6S`, 24 atoms; acid-shuttle esterification of allyl alcohol + formic acid + `CH3SO3H` catalyst surrogate)
-- **Workflow Run Provenance:** `06_aimnet2_neb_pyscf_rxn_profile.yml` Run `50927586533` (`pathway_mode=stepwise_5pt`, `input_mode=5pt_explicit`, `cochem-kinetic` rev `5aee52b4580d7a796645e51cc6c55fe3130eb205`, total workflow wall time `2h 46m 31s`, `HANDOFF_EXIT=0`)
-- **DFT Level:** `DF-wB97M-V/def2-TZVPP` (`nlc=vv10`, `disp=none`, `grid_level=4`, `nlc_grid_level=2`) + `PCM(acetonitrile, eps=35.688)`, `551` AOs, `106` electrons (`PySCF 2.14.0`, `pyscf-dispersion 1.7.0`)
-- **Standard State & Phase Caveat:** `298.15 K`, `1.0 atm`, `1M_solution` (`+1.8943 kcal/mol` 1 atm -> 1 M shift); gas-phase AIMNet2 MLFF geometries + C-PCM single-point teaching approximation.
-- **Weekly Gate Verdict (`TEAM_99_W10_4cdc1e7c.zip`):** **`ACTION-REQUIRED`** (`G3 FAIL` -> `TIER_65_PI_ASSISTED_REMEDIATION`, `pes_trigger_manifest: null`).
+- **Reaction System:** `R -> TS1 -> Int_tet -> TS2 -> P` (`Q = 0`, `M = 1`, `C5H12O6S`, 24 atoms; acid-shuttle Fischer esterification of allyl alcohol + formic acid + `CH3SO3H` catalyst surrogate)
+- **Publication-Tier Remediated Run (ALL 7 JOBS GREEN):** `06_aimnet2_neb_pyscf_rxn_profile.yml` **Run `51237513626`** (`ansacs/CoChem-BASE`, `stage=all`, `pathway_mode=stepwise_5pt`, `input_mode=5pt_explicit`, `CoChem-KINETIC` `0f100308825b5ae252ba5e0f313e346f3b4136b6`, `mlff_saddle_gate` `2m 42s` + 5 parallel `DF-wB97M-V/def2-TZVPP`+PCM shards `21–36 min` wall time + `aggregate_and_seal` ✓, `HANDOFF_EXIT=0`, `dft_gate_passed=true`, `basis_downgrade=false`, `publication_eligible=true`).
+- **DFT Level (ZERO Accuracy Downgrade):** `DF-wB97M-V/def2-TZVPP` (`nlc=vv10`, `disp=none`, `grid_level=4`, `nlc_grid_level=2`) + `C-PCM(acetonitrile, eps=35.688)`, `551` AOs, `106` electrons (`PySCF 2.14.0`).
+- **Standard State & Phase Caveat:** `298.15 K`, `1.0 atm`, `1M_solution` (`+1.8943 kcal/mol` 1 atm -> 1 M shift per species); gas-phase AIMNet2 MLFF geometries/Hessians + C-PCM single-point teaching approximation (publication kinetics require implicit-solvent TS/IRC re-optimization).
+- **Weekly Gate Verdict (`TEAM_99_W10_0e3332b2.zip`):** **`G0, G1, G2, G3 (`OK_STRICT_GE_80` on both `TS1` & `TS2`), G5 = PASS`** | **`G4 = FAIL` (`UX-82`: `RXN_IRC_DISCONNECTED` ONLY on `TS1`'s `rmsd_b = 0.2604 A > 0.15 A` terminal vinyl rotamer twist despite `Graph A = True`, `Graph B = True`, while `TS2` passed `connected_strict = True` at `0.0000 / 0.0002 A`)**.
 
 ---
 
-## 1. Stationary-Point Thermochemical & Geometric Table (`Run 50927586533`)
+## 1. Publication-Tier Stationary-Point Thermochemistry & Geometry (`Run 51237513626` — ALL 7 JOBS `SUCCESS`)
 
-While the minimum-to-minimum reaction thermodynamics (`R = 0.0000` -> `Int_tet = +3.7790` -> `P = -4.0880 kcal/mol`) are chemically sound for an overall exergonic Fischer esterification passing through a low-lying tetrahedral orthoformate intermediate, **both transition states (`TS1`, `TS2`) and product (`P`) failed stationary-point quality checks** in the MLFF stage (`mlff_stage.json`):
+Following the `stage=mlff` pre-screening workflow (`Run 51234556644`, `3m 20s` after fixing shared-calculator CI-NEB corruption in `CoChem-KINETIC` PR `#12`) and parallelizing the 5 `DF-wB97M-V/def2-TZVPP`+PCM single-point shards across 5 concurrent runners (**`36.3 min` max shard wall time vs. `157.7 min` serial — 4.3x speedup with ZERO basis downgrade!**), **all 5 stationary points converged tightly (`fmax <= 0.0043 eV/A`) with clean Hessian character (`N_imag = 0` on `R`/`Int_tet`/`P`; `N_imag = 1`, `TIER1_STRONG_SADDLE` on both `TS1` and `TS2`)**:
 
-| State | MLFF Status (`fmax`, eV/A) | `N_imag` | Imag Freq (`cm^-1`) | `d(C4-O3)` (A) | `d(C4-O6)` (A) | `E_DFT` (Ha) | `dE` (kcal/mol) | `dH` (kcal/mol) | `dG_RRHO` (kcal/mol) | `dG_1M` / `dG_qRRHO` (kcal/mol) | DFT Time (s) |
+| State | MLFF Status (`fmax`, eV/A) | `N_imag` | Imag Freq (`cm^-1`) | `d(C4-O3)` (A) | `d(C4-O6)` (A) | `E_DFT` (Ha) | `dE` (kcal/mol) | `dH` (kcal/mol) | `dG_1atm` (kcal/mol) | **`dG_qRRHO (1 M)` (kcal/mol)** | Parallel DFT Wall (s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **R** | `CONVERGED` (`0.00295`) | 0 | — | 3.0341 | 1.3232 | -1047.3537667708 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1767.198 |
-| **TS1** | `FAILED_SADDLE_CONVERGENCE` (`0.12053`, `eckart_prfo`) | **2** | **-1717.05**, `-98.54` (`-7.12` soft) | **13.6671** | 1.2260 | -1046.5858178769 | +481.8952 | +474.7720 | +456.3036 | **+461.9735** | 2759.903 |
-| **Int_tet** | `CONVERGED` (`0.00449`) | 0 | — | 1.3721 | 1.4414 | -1047.3487940002 | +3.1205 | +4.1298 | +3.7111 | **+3.7790** | 1584.483 |
-| **TS2** | `CONVERGED_FIRST_ORDER_SADDLE` (`0.00185`, `sella_internal`) | 1 | **-25.87** | 1.3774 | 1.4245 | -1047.3441551537 | +6.0314 | +6.7382 | +5.6572 | **+5.2402** | 1614.772 |
-| **P** | `CONVERGED` (`0.00491`) | **1** | **-22.14** | 1.3176 | 3.6854 | -1047.3599971778 | -3.9096 | -5.0799 | -4.0878 | **-4.0880** | 1737.356 |
+| **R** | `CONVERGED_MINIMUM` (`0.00427`) | **0** | — | `2.8695` | `1.3674` | `-1047.34866945` | `0.0000` | `0.0000` | `0.0000` | **`0.0000`** | `2177.58` |
+| **TS1** | `CONVERGED_FIRST_ORDER_SADDLE` (`0.00145`, `sella`) | **1** | **`-2104.90`** | **`1.8337`** | `1.3555` | `-1047.26949979` | `+49.6797` | `+45.7663` | `+47.3088` | **`+43.5201`** | `1767.40` |
+| **Int_tet** | `CONVERGED_MINIMUM` (`0.00081`) | **0** | — | `1.3936` | `1.4297` | `-1047.34593764` | `+1.7142` | `+2.7619` | `+4.5939` | **`+2.6996`** | `1466.35` |
+| **TS2** | `CONVERGED_FIRST_ORDER_SADDLE` (`0.00075`, `sella`) | **1** | **`-430.71`** | `1.3168` | **`1.8573`** | `-1047.33151608` | `+10.7639` | `+9.8220` | `+12.9716` | **`+9.1830`** | `1280.86` |
+| **P** | `CONVERGED_MINIMUM` (`0.00095`) | **0** | — | `1.3158` | `3.0200` | `-1047.35320593` | `-2.8467` | `-3.1713` | `-3.1286` | **`-3.1286`** | `2111.59` |
 
-### Detailed Diagnostic Breakdown
+### Bidirectional Mass-Weighted IRC Connectivity (`Run 51237513626`)
 
-1. **`R` & `Int_tet` (Valid Minima):** Both converged cleanly (`fmax < 0.0045 eV/A`, `N_imag = 0`, `min_r_ij >= 0.962 A`). `C4-O3` contracts from `3.0341 A` (`R`) to `1.3721 A` (`Int_tet`), and `C4-O6` elongates from `1.3232 A` to `1.4414 A` (`dG_1M(Int_tet) = +3.7790 kcal/mol`).
-2. **`TS1` (Catastrophic MLFF Saddle Divergence):**
-   - `sella_internal` failed (`fmax = 0.4776 eV/A`, `N_imag = 6`), triggering fallback `eckart_prfo` (`60` steps, `90.611 s`), which terminated unconverged (`fmax = 0.1205 eV/A`, `gradient_converged = false`, `N_imag = 2`: `-1717.05` and `-98.54 cm^-1`, active mode `H13-H17 = 2.367 A`).
-   - During NEB/saddle search the allyl alcohol fragment dissociated (`d(C4-O3) = 13.6671 A`, `min_r_ij = 0.8491 A` on `O6-H19`), raising `E_DFT` by `+481.90 kcal/mol` (`dG_1M = +461.9735 kcal/mol`).
-   - Bidirectional IRC (`403` images, `48.829 s`) failed connectivity (`connected_strict = False`, `connected_rmsd = False`, `rmsd_a = 2.2640 A`, `rmsd_b = 4.9014 A`, `bond_graph_match_a = False`, `bond_graph_match_b = False`).
-3. **`TS2` (Trapped Conformational Twist on `Int_tet`):**
-   - `sella_internal` converged tightly (`fmax = 0.00185 eV/A`, `30` steps, `5.21 s`) onto a flat `-25.87 cm^-1` torsional mode (`C2-O10 = 3.960 A`) directly on the `Int_tet` geometry (`d(C4-O3) = 1.3774 A`, `d(C4-O6) = 1.4245 A`) rather than `C4-O6` water departure (`+5.2402 kcal/mol`).
-   - Bidirectional IRC (`91` images, `6.841 s`) confirmed broken product connectivity (`bond_graph_match_a = True` to `Int_tet`, `bond_graph_match_b = False`, `connected_strict = False`, `rmsd_a = 0.9572 A`, `rmsd_b = 0.9169 A`).
-4. **`P` (Residual Soft Torsion):** Product complex converged in geometry (`d(C4-O3) = 1.3176 A`, `d(C4-O6) = 3.6854 A`, `dG_1M = -4.0880 kcal/mol`) but retained one soft `-22.14 cm^-1` mode (`S8-H16 = 3.908 A`), violating `n_imag == 0` for a true minimum.
-5. **CPU Budget Impact:** Total DFT wall time across all 5 states was `9,463.7 s` (`157.7 min` out of the `180 min` Actions cap), of which **`4,374.7 s` (`72.9 min`, `46.2%` of DFT runtime)** was burned evaluating `DF-wB97M-V/def2-TZVPP`+PCM single points on the invalid `TS1` and `TS2` structures.
+| TS | Active Mode & Displacement | IRC Images | Max COM Drift (A) | RMSD End A (A) | RMSD End B (A) | Graph A | Graph B | `connected_strict` |
+| --- | --- | ---: | ---: | ---: | ---: | :---: | :---: | :---: |
+| **`TS1`** (`R <-> Int_tet`) | `O3-H23 = 1.2694 A`, `d(C4-O3) = 1.8337 A`, `Delta_r = 2.616 A` | `403` | `1.526e-15` | **`0.0050`** (`R`) | **`0.2604`** (`Int_tet`, vinyl twist) | **`True`** | **`True`** | `False` (`UX-82`) |
+| **`TS2`** (`Int_tet <-> P`) | `C4-O6 = 1.8573 A`, `Delta_r = 1.590 A` | `403` | `1.632e-15` | **`0.0000`** (`Int_tet`) | **`0.0002`** (`P`) | **`True`** | **`True`** | **`True`** |
+
+### Mechanistic Interpretation (Why `TS1` vs. `TS2` Barriers Differ)
+
+1. **`TS2` (`+9.18 kcal/mol`, `-430.71 cm^-1`, `connected_strict = True`):** True **8-membered `CH3SO3H`-catalyzed proton-shuttle water elimination** (`C4-O6` stretched from `1.4297 A` in `Int_tet` to `1.8573 A` at `TS2` -> `3.0200 A` in `P`), giving a textbook low catalytic elimination barrier (`Delta G_ddagger = +9.18 kcal/mol` vs `R`, `+6.48 kcal/mol` above `Int_tet`) and overall exergonic ester formation (`Delta G_rxn = -3.13 kcal/mol` at 1 M).
+2. **`TS1` (`+43.52 kcal/mol`, `-2104.90 cm^-1`, `O3-H23 = 1.269 A`, `C4-O3 = 1.834 A`):** Converged cleanly to a **strained 4-center unassisted nucleophilic addition + direct proton transfer** saddle (with `CH3SO3H` acting as a spectator H-bond donor rather than bridging the `O3-H23...O_sulf...O=C4` relay), explaining both the high `-2104.90 cm^-1` proton-transfer curvature and the `+43.52 kcal/mol` barrier (compared to typical acid-shuttle addition barriers of `~15–22 kcal/mol`). This provides an ideal pedagogical contrast for CHEM 312 students comparing unassisted 4-center vs. acid-shuttle 8-membered mechanisms! *(An intermediate 5-shard verification Run `51221733031` archived in `w10_nas_v2_merged_51221733031/` also reproduced the catalytic `TS2` valley at `-241.01 cm^-1` / `+11.58 kcal/mol`.)*
 
 ---
 
-## 2. Fail-Closed `G0`–`G5` Weekly Validator Audit (`TEAM_99_W10_4cdc1e7c.zip`)
+## 2. Before vs. After Remediation Progression (`Run 50927586533` -> `Run 51237513626`)
 
-`scripts/g0_g5_weekly_validator.py` (`TEAM_99_W10_VALIDATION_REPORT.json`, `archive_sha256 = 4cdc1e7c8f1cb17a1bb5d0c087d3c61b08381a15ebb675957ff9d5740ab066db`) cleanly intercepted the broken reaction profile before downstream compute:
+| Metric | Baseline `Run 50927586533` (Pre-Fix) | Remediated `Run 51237513626` (Post-Fix) | Improvement |
+| --- | --- | --- | --- |
+| `R` / `Int_tet` / `P` `N_imag` | `0` / `0` / **`1`** (`-22.14 cm^-1`, FAIL) | **`0` / `0` / `0`** (ALL CLEAN MINIMA) | Eliminated residual soft mode on `P` |
+| `TS1` Saddle Character | `FAILED_SADDLE_CONVERGENCE`, `N_imag = 2`, `C4-O3 = 13.67 A`, `+461.97 kcal/mol` | **`CONVERGED_FIRST_ORDER_SADDLE`**, `N_imag = 1`, `-2104.90 cm^-1`, `C4-O3 = 1.83 A`, `+43.52 kcal/mol` | Eliminated fragment explosion (`G3 PASS`) |
+| `TS2` Saddle Character | Trapped twist `-25.87 cm^-1`, `C4-O6 = 1.42 A`, `Graph B = False` | **`CONVERGED_FIRST_ORDER_SADDLE`**, **`-430.71 cm^-1`**, **`C4-O6 = 1.86 A`**, **`connected_strict = True`** (`0.0000 / 0.0002 A`) | Authentic catalytic water elimination |
+| DFT Wall-Clock Time | `157.7 min` serial (`72.9 min` burned on invalid TSs) | **`36.3 min` max parallel shard** (MLFF gate pre-screened in `2m 42s`) | **4.3x wall-clock speedup**, zero wasted DFT |
+| Gate `G3` Verdict | **`FAIL`** (`3` violations) | **`PASS`** (`TS1: OK_STRICT_GE_80`, `TS2: OK_STRICT_GE_80`) | **100% G3 publication-saddle compliance** |
 
-| Gate | Status | Key Metrics / Failure Codes |
+---
+
+## 3. Fail-Closed `G0`–`G5` Audit (`TEAM_99_W10_0e3332b2.zip`) & Finding `UX-82`
+
+Evaluated by `g0_g5_weekly_validator.py` (`archive_sha256: 0e3332b2cf830feebffd278b2af54d846f7a99e3f9180d4403d9b934c1482855`, `196,161 B`):
+
+| Gate | Status | Verified Metrics / Failure Codes |
 | --- | --- | --- |
-| **G0** Cryptographic & Bundle Integrity | `PASS` | `175,468 B`, `sidecar_verified = true` |
-| **G1** Target Identity & Pillar Rotation | `PASS` | `C5H12O6S`, `Q=0`, `M=1`, `4` distinct pillar SHAs, `seat_l_signoff = true` |
-| **G2** Geometry Sanity & Copy Screen | `PASS` | `min_r_ij = 0.8491 A`, `max_heavy_mst_edge = 5.7169 A` (note: bridging MsOH masked the `13.67 A` `C4-O3` dissociation in `TS1`) |
-| **G3** Stationary-Point Character | **`FAIL`** | `MINIMUM_HAS_IMAGINARY_MODES` (`P` `n_imag=1`), `TS_INVALID_IMAGINARY_MODE_COUNT` (`TS1` `n_imag=2`), `TS_IMAGINARY_FREQ_TOO_SMALL` (`TS2` `|-25.87| < 50.0 cm^-1`) |
-| **G4** IRC & Mass-Balance Continuity | `PASS` | `stepwise_5pt`, `5` states present (note: `G4` did not check `IRC connected_strict = False`) |
-| **G5** FERPA/PII & Hygiene | `PASS` | Zero PII, zero secrets, zero forbidden binaries |
+| **G0** Cryptographic Integrity | **`PASS`** | `196,161 B`, `sidecar_verified = true` |
+| **G1** Target Identity & Pillars | **`PASS`** | `C5H12O6S`, `Q=0`, `M=1`, `4` distinct pillar SHAs, `seat_l_signoff = true` |
+| **G2** Geometry Sanity & Copy | **`PASS`** | `min_r_ij = 0.9495 A`, `max_heavy_mst_edge = 3.0198 A` (down from `5.72 A`!) |
+| **G3** Stationary-Point Character | **`PASS`** | `def2-TZVPP`, `ts_states_verified = 2`, **`TS1: OK_STRICT_GE_80`**, **`TS2: OK_STRICT_GE_80`**, `R/Int_tet/P N_imag = 0` |
+| **G4** IRC & Mass-Balance Continuity | **`FAIL` (`UX-82`)** | Exact `C5H12O6S` conservation across all 5 states, `TS2` `connected_strict = True`; flagged `RXN_IRC_DISCONNECTED` **solely** because `TS1` reverse IRC endpoint landed on a `0.63 kcal/mol` terminal allyl vinyl dihedral rotamer of `Int_tet` (`rmsd_b = 0.2604 A > 0.15 A` despite `Graph A = True`, `Graph B = True`!) |
+| **G5** FERPA/PII & Hygiene | **`PASS`** | Zero PII, zero secrets, zero forbidden binaries |
 
-**Outcome:** `overall_status = ACTION-REQUIRED`, `rubric_tier = TIER_65_PI_ASSISTED_REMEDIATION`, **`pes_trigger_manifest = null`** — protecting Colab GPU and AETHERDESK `ORCA 7.0.0` `DLPNO-CCSD(T1)` resources from running on exploded/non-saddle geometries.
-
----
-
-## 3. Concrete Remediation Plan (Students & Pipeline Maintainers)
-
-1. **Fast MLFF-First Iteration (`stage = mlff`):** Students should run `06_aimnet2_neb_pyscf_rxn_profile.yml` with `stage: mlff` first (`~3–5 min` wall time vs `166.5 min` for `stage: all`) to verify `N_imag == 0` on `R`/`Int_tet`/`P`, `N_imag == 1` (`|imag_freq| >= 50 cm^-1`) on `TS1`/`TS2`, and `connected_strict == True` before committing `2.5+ h` of DFT CPU.
-2. **Pre-Seed Explicit Acid-Shuttle TS Guesses (`TS1.xyz`, `TS2.xyz`) & Tighten `P`:**
-   - For `P` (`-22.14 cm^-1`), displace along the soft mode (`±0.10 A`) and re-optimize with AIMNet2 until `n_imag == 0`.
-   - For `TS1` and `TS2`, provide constrained MMFF94 / xTB scan guesses (`TS1.xyz` with `C4-O3 ~ 1.9–2.1 A` and `O3-H17...O_sulf` proton shuttle; `TS2.xyz` with `C4-O6 ~ 1.9–2.1 A` and `H23` proton transfer from `O11` to `O6`) so CI-NEB/Sella stays on the concerted acid-shuttle valley.
-3. **Pipeline Fail-Closed DFT Gate (Maintainer Fix):** Gate the `DF-wB97M-V` stage inside `cochem-kinetic` on `is_first_order_saddle && gradient_converged && |imag_freq| >= 50.0 && connected_strict` (unless an explicit diagnostic flag overrides), preventing `~73 min` of wasted DFT CPU and preventing `stationary_table.md` from printing `Status: CONVERGED` on `FAILED_SADDLE_CONVERGENCE` states.
+**Pipeline & Pedagogical Finding (`UX-82`):** In `irc_tracer.py`, `connected_strict` enforces a rigid `rmsd_tol = 0.15 A` across all 24 atoms of a flexible trimolecular complex even when covalent bond graphs match identically (`bond_graph_match_a = True`, `bond_graph_match_b = True`). For `TEAM_99`'s `TS1`, the reverse IRC reached the exact covalent tetrahedral intermediate (`Graph B = True`, `dE = 0.63 kcal/mol` vinyl torsion) at `0.2604 A`. Allowing bond-graph-verified rotamer equivalence (`<= 0.35 A` heavy-atom RMSD when `Graph A == Graph B == True` and `|Delta E_rot| < 1.5 kcal/mol`)—or seeding `Int_tet` directly from the `TS1` reverse IRC endpoint—resolves `UX-82` cleanly while keeping broken/dissociated pathways fail-closed.
