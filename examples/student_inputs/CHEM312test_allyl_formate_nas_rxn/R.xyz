@@ -1,5 +1,5 @@
 24
-CHEM312test TEAM_99 Q=0 M=1 NAS R (TS1 forward IRC endpoint)
+CHEM312test TEAM_99 Q=0 M=1 NAS R (converged minimum)
 C     -1.22769189     0.56152040    -0.65047366
 C     -2.09292467    -0.43895427    -0.54624096
 C     -1.71591409    -1.81530985    -0.09438197
