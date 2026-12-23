@@ -1,0 +1,140 @@
+{
+  "all_failure_codes": [],
+  "archive_sha256": "e5ad1eccf68f4c3b3a690d8ed5c47f3f357f3e487adc27c9ee78168feff66963",
+  "bundle_name": "TEAM_99_W11_e5ad1ecc.zip",
+  "compute_trigger_week": true,
+  "feedback_card_path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\lead\\w11_g0_g5_receipt\\TEAM_99_W11_FEEDBACK.md",
+  "gates": {
+    "G0": {
+      "codes": [],
+      "gate_id": "G0",
+      "messages": [],
+      "metrics": {
+        "archive_bytes": 89675,
+        "archive_sha256": "e5ad1eccf68f4c3b3a690d8ed5c47f3f357f3e487adc27c9ee78168feff66963",
+        "sidecar_verified": true
+      },
+      "name": "Cryptographic & Bundle Integrity",
+      "status": "PASS"
+    },
+    "G1": {
+      "codes": [],
+      "gate_id": "G1",
+      "messages": [],
+      "metrics": {
+        "actual_element_counts": {
+          "C": 4,
+          "H": 8,
+          "O": 3
+        },
+        "actual_formula": "C4H8O3",
+        "charge": 0,
+        "distinct_pillar_commit_count": 4,
+        "expected_charge": 0,
+        "expected_element_counts": {
+          "C": 4,
+          "H": 8,
+          "O": 3
+        },
+        "expected_multiplicity": 1,
+        "multiplicity": 1,
+        "pillar_count": 4,
+        "seat_l_exemption": false,
+        "seat_l_exemption_authorized": true,
+        "seat_l_exemption_requested": false,
+        "seat_l_signoff": true,
+        "team_forks_declared": false
+      },
+      "name": "Target Identity & Pillar Rotation Provenance",
+      "status": "PASS"
+    },
+    "G2": {
+      "codes": [],
+      "gate_id": "G2",
+      "messages": [],
+      "metrics": {
+        "matched_peer_source": null,
+        "matched_peer_team_id": null,
+        "max_heavy_mst_edge_angstrom": 3.379984334900265,
+        "max_nearest_heavy_atom_distance_angstrom": 3.379984334900265,
+        "min_interatomic_distance_angstrom": 0.9581348738532051,
+        "min_peer_rmsd_angstrom": null,
+        "peers_screened_count": 0
+      },
+      "name": "Geometry Sanity & Kabsch-Hungarian Cross-Team Copy Screen",
+      "status": "PASS"
+    },
+    "G3": {
+      "codes": [],
+      "gate_id": "G3",
+      "messages": [],
+      "metrics": {
+        "basis": "def2-TZVP",
+        "charge": 0,
+        "has_diffuse_basis": false,
+        "hessian_calculated": true,
+        "n_imaginary_modes": 0
+      },
+      "name": "Diffuse-Anion Basis & Stationary-Point Character",
+      "status": "PASS"
+    },
+    "G4": {
+      "codes": [],
+      "gate_id": "G4",
+      "messages": [],
+      "metrics": {
+        "mode": "non_rxn_mass_balance_verified"
+      },
+      "name": "IRC & Mass-Balance Continuity",
+      "status": "PASS"
+    },
+    "G5": {
+      "codes": [],
+      "gate_id": "G5",
+      "messages": [],
+      "metrics": {
+        "cross_team_copy_flagged": false,
+        "forbidden_binaries_found": [],
+        "non_utf8_binaries_found": [],
+        "pii_member_hits": {},
+        "secret_member_hits": {}
+      },
+      "name": "FERPA/PII, Originality & License Hygiene",
+      "status": "PASS"
+    }
+  },
+  "overall_status": "PASS",
+  "passed": true,
+  "pes_trigger_manifest": {
+    "archive_sha256": "e5ad1eccf68f4c3b3a690d8ed5c47f3f357f3e487adc27c9ee78168feff66963",
+    "auto_launch_colab": false,
+    "basis": "def2-TZVP",
+    "bundle_name": "TEAM_99_W11_e5ad1ecc.zip",
+    "charge": 0,
+    "course_id": "CHEM312",
+    "created_at_utc": "2026-12-23T05:03:56Z",
+    "downstream_method_policy": "Canonical CCSD(T)-F12/RI + GPU4PySCF 1.9.0 VPT2/TRIC (Track-A EXIT 408 DLPNO firewall enforced)",
+    "g0_g5_all_passed": true,
+    "method": "CREST-NCI + wB97M-V",
+    "milestone_label": "M3 Continuation 1:1 VdW Dimer + Track-B NAS Adaptive PES Refinement",
+    "multiplicity": 1,
+    "pathway_route": "PW-10 -> PW-04 / PW-06 / PW-05",
+    "recommended_gpu_tier": "colab_gpu_t2",
+    "requires_council_and_owner_approval": true,
+    "schema": "cochem.pes-trigger-manifest/1",
+    "solvation": "gas",
+    "solvent_name": null,
+    "target_continuation": "workstation",
+    "team_id": "TEAM_99",
+    "track": "Track_A_FTMW",
+    "week_id": "W11",
+    "workflow_type": "nci_dimer"
+  },
+  "pes_trigger_manifest_path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\lead\\w11_g0_g5_receipt\\TEAM_99_W11_PES_TRIGGER_MANIFEST.json",
+  "rubric_tier": "TIER_100_AUTONOMOUS_PASS",
+  "schema": "cochem.weekly-validation-report/1",
+  "team_id": "TEAM_99",
+  "validated_at_utc": "2026-12-23T05:03:56Z",
+  "warnings": [],
+  "week_id": "W11"
+}

@@ -5,7 +5,7 @@
   "bundle_name": "TEAM_99_W13_bfd2568f.zip",
   "charge": 0,
   "course_id": "CHEM312",
-  "created_at_utc": "2026-12-22T05:45:30Z",
+  "created_at_utc": "2026-12-23T05:03:59Z",
   "downstream_method_policy": "Canonical CCSD(T)-F12/RI + GPU4PySCF 1.9.0 VPT2/TRIC (Track-A EXIT 408 DLPNO firewall enforced)",
   "g0_g5_all_passed": true,
   "method": "SPCAT Watson A-reduction (B0)",

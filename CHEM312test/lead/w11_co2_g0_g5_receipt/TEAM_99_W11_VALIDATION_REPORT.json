@@ -1,0 +1,127 @@
+{
+  "all_failure_codes": [
+    "EXPLODED_FRAGMENT"
+  ],
+  "archive_sha256": "72a3ea3468bb6c4558938aab789d6cbad15f2e46c6413f999e0983b225f983cc",
+  "bundle_name": "TEAM_99_W11_72a3ea34.zip",
+  "compute_trigger_week": true,
+  "feedback_card_path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\lead\\w11_co2_g0_g5_receipt\\TEAM_99_W11_FEEDBACK.md",
+  "gates": {
+    "G0": {
+      "codes": [],
+      "gate_id": "G0",
+      "messages": [],
+      "metrics": {
+        "archive_bytes": 199493,
+        "archive_sha256": "72a3ea3468bb6c4558938aab789d6cbad15f2e46c6413f999e0983b225f983cc",
+        "sidecar_verified": true
+      },
+      "name": "Cryptographic & Bundle Integrity",
+      "status": "PASS"
+    },
+    "G1": {
+      "codes": [],
+      "gate_id": "G1",
+      "messages": [],
+      "metrics": {
+        "actual_element_counts": {
+          "C": 5,
+          "H": 6,
+          "O": 4
+        },
+        "actual_formula": "C5H6O4",
+        "charge": 0,
+        "distinct_pillar_commit_count": 4,
+        "distinct_pillar_fork_count": 1,
+        "expected_charge": 0,
+        "expected_element_counts": {
+          "C": 5,
+          "H": 6,
+          "O": 4
+        },
+        "expected_multiplicity": 1,
+        "multiplicity": 1,
+        "pillar_count": 4,
+        "seat_l_exemption": false,
+        "seat_l_exemption_authorized": true,
+        "seat_l_exemption_requested": false,
+        "seat_l_signoff": true,
+        "team_forks_declared": false
+      },
+      "name": "Target Identity & Pillar Rotation Provenance",
+      "status": "PASS"
+    },
+    "G2": {
+      "codes": [
+        "EXPLODED_FRAGMENT"
+      ],
+      "gate_id": "G2",
+      "messages": [
+        "Disconnected fragment in crest_conformers.xyz#frame95: heavy-atom MST gap = 8.128 A > 8.0 A.",
+        "Disconnected fragment in crest_conformers.xyz#frame99: heavy-atom MST gap = 8.276 A > 8.0 A.",
+        "Disconnected fragment in crest_conformers.xyz#frame105: heavy-atom MST gap = 8.029 A > 8.0 A.",
+        "Disconnected fragment in crest_conformers.xyz#frame106: heavy-atom MST gap = 8.081 A > 8.0 A.",
+        "Disconnected fragment in crest_conformers.xyz#frame107: heavy-atom MST gap = 8.663 A > 8.0 A."
+      ],
+      "metrics": {
+        "matched_peer_source": null,
+        "matched_peer_team_id": null,
+        "max_heavy_mst_edge_angstrom": 8.66300023327502,
+        "max_nearest_heavy_atom_distance_angstrom": 1.456376320215855,
+        "min_interatomic_distance_angstrom": 1.0754544570125109,
+        "min_peer_rmsd_angstrom": null,
+        "peers_screened_count": 0
+      },
+      "name": "Geometry Sanity & Kabsch-Hungarian Cross-Team Copy Screen",
+      "status": "FAIL"
+    },
+    "G3": {
+      "codes": [],
+      "gate_id": "G3",
+      "messages": [],
+      "metrics": {
+        "basis": "def2-TZVPD",
+        "charge": 0,
+        "has_diffuse_basis": true,
+        "hessian_calculated": true,
+        "n_imaginary_modes": 0
+      },
+      "name": "Diffuse-Anion Basis & Stationary-Point Character",
+      "status": "PASS"
+    },
+    "G4": {
+      "codes": [],
+      "gate_id": "G4",
+      "messages": [],
+      "metrics": {
+        "mode": "non_rxn_mass_balance_verified"
+      },
+      "name": "IRC & Mass-Balance Continuity",
+      "status": "PASS"
+    },
+    "G5": {
+      "codes": [],
+      "gate_id": "G5",
+      "messages": [],
+      "metrics": {
+        "cross_team_copy_flagged": false,
+        "forbidden_binaries_found": [],
+        "non_utf8_binaries_found": [],
+        "pii_member_hits": {},
+        "secret_member_hits": {}
+      },
+      "name": "FERPA/PII, Originality & License Hygiene",
+      "status": "PASS"
+    }
+  },
+  "overall_status": "ACTION-REQUIRED",
+  "passed": false,
+  "pes_trigger_manifest": null,
+  "pes_trigger_manifest_path": null,
+  "rubric_tier": "TIER_65_PI_ASSISTED_REMEDIATION",
+  "schema": "cochem.weekly-validation-report/1",
+  "team_id": "TEAM_99",
+  "validated_at_utc": "2026-12-23T05:03:58Z",
+  "warnings": [],
+  "week_id": "W11"
+}

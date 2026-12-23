@@ -1,0 +1,145 @@
+{
+  "all_failure_codes": [
+    "RXN_IRC_DISCONNECTED"
+  ],
+  "archive_sha256": "0e3332b2cf830feebffd278b2af54d846f7a99e3f9180d4403d9b934c1482855",
+  "bundle_name": "TEAM_99_W10_0e3332b2.zip",
+  "compute_trigger_week": true,
+  "feedback_card_path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\lead\\w10_g0_g5_receipt\\TEAM_99_W10_FEEDBACK.md",
+  "gates": {
+    "G0": {
+      "codes": [],
+      "gate_id": "G0",
+      "messages": [],
+      "metrics": {
+        "archive_bytes": 196161,
+        "archive_sha256": "0e3332b2cf830feebffd278b2af54d846f7a99e3f9180d4403d9b934c1482855",
+        "sidecar_verified": true
+      },
+      "name": "Cryptographic & Bundle Integrity",
+      "status": "PASS"
+    },
+    "G1": {
+      "codes": [],
+      "gate_id": "G1",
+      "messages": [],
+      "metrics": {
+        "actual_element_counts": {
+          "C": 5,
+          "H": 12,
+          "O": 6,
+          "S": 1
+        },
+        "actual_formula": "C5H12O6S",
+        "charge": 0,
+        "distinct_pillar_commit_count": 4,
+        "distinct_pillar_fork_count": 1,
+        "expected_charge": 0,
+        "expected_element_counts": {
+          "C": 5,
+          "H": 12,
+          "O": 6,
+          "S": 1
+        },
+        "expected_multiplicity": 1,
+        "multiplicity": 1,
+        "pillar_count": 4,
+        "seat_l_exemption": false,
+        "seat_l_exemption_authorized": true,
+        "seat_l_exemption_requested": false,
+        "seat_l_signoff": true,
+        "team_forks_declared": false
+      },
+      "name": "Target Identity & Pillar Rotation Provenance",
+      "status": "PASS"
+    },
+    "G2": {
+      "codes": [],
+      "gate_id": "G2",
+      "messages": [],
+      "metrics": {
+        "matched_peer_source": null,
+        "matched_peer_team_id": null,
+        "max_heavy_mst_edge_angstrom": 3.019767317220056,
+        "max_nearest_heavy_atom_distance_angstrom": 3.019767317220056,
+        "min_interatomic_distance_angstrom": 0.9494644878265418,
+        "min_peer_rmsd_angstrom": null,
+        "peers_screened_count": 0
+      },
+      "name": "Geometry Sanity & Kabsch-Hungarian Cross-Team Copy Screen",
+      "status": "PASS"
+    },
+    "G3": {
+      "codes": [],
+      "gate_id": "G3",
+      "messages": [],
+      "metrics": {
+        "basis": "def2-TZVPP",
+        "charge": 0,
+        "has_diffuse_basis": false,
+        "hessian_calculated": true,
+        "n_imaginary_modes": 1,
+        "ts_states_verified": 2,
+        "ts_tiered_g3_verdicts": {
+          "TS1": "OK_STRICT_GE_80",
+          "TS2": "OK_STRICT_GE_80"
+        }
+      },
+      "name": "Diffuse-Anion Basis & Stationary-Point Character",
+      "status": "PASS"
+    },
+    "G4": {
+      "codes": [
+        "RXN_IRC_DISCONNECTED"
+      ],
+      "gate_id": "G4",
+      "messages": [
+        "rxn_manifest.json stationary point TS1 reports irc_connected_strict=False.",
+        "mlff_stage.json ts_diagnostics.TS1 reports irc_connected_strict=False.",
+        "mlff_stage.json irc.TS1 reports connected_strict=False."
+      ],
+      "metrics": {
+        "conserved_element_counts": {
+          "C": 5,
+          "H": 12,
+          "O": 6,
+          "S": 1
+        },
+        "pathway_mode": "stepwise_5pt",
+        "stationary_points_verified": [
+          "Int_tet",
+          "P",
+          "R",
+          "TS1",
+          "TS2"
+        ]
+      },
+      "name": "IRC & Mass-Balance Continuity",
+      "status": "FAIL"
+    },
+    "G5": {
+      "codes": [],
+      "gate_id": "G5",
+      "messages": [],
+      "metrics": {
+        "cross_team_copy_flagged": false,
+        "forbidden_binaries_found": [],
+        "non_utf8_binaries_found": [],
+        "pii_member_hits": {},
+        "secret_member_hits": {}
+      },
+      "name": "FERPA/PII, Originality & License Hygiene",
+      "status": "PASS"
+    }
+  },
+  "overall_status": "ACTION-REQUIRED",
+  "passed": false,
+  "pes_trigger_manifest": null,
+  "pes_trigger_manifest_path": null,
+  "rubric_tier": "TIER_65_PI_ASSISTED_REMEDIATION",
+  "schema": "cochem.weekly-validation-report/1",
+  "team_id": "TEAM_99",
+  "validated_at_utc": "2026-12-23T05:03:54Z",
+  "warnings": [],
+  "week_id": "W10"
+}

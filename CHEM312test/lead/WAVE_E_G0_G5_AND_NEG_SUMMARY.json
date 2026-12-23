@@ -1,0 +1,171 @@
+{
+  "positive_6_bundles": {
+    "W03": {
+      "rc": 0,
+      "bundle": "TEAM_99_W03_9cbc72b0.zip",
+      "sha256": "9cbc72b0a0fbf82a1f5c1aceda06cdd91ae98816de196e4cf48f7e309e6256e0",
+      "status": "PASS",
+      "tier": "TIER_100_AUTONOMOUS_PASS",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "PASS"
+      },
+      "codes": []
+    },
+    "W07": {
+      "rc": 0,
+      "bundle": "TEAM_99_W07_8ef35c55.zip",
+      "sha256": "8ef35c55356047b03a2164f9fa974c6af5b2541a2742cd856d0332bfd4d92df1",
+      "status": "PASS",
+      "tier": "TIER_100_AUTONOMOUS_PASS",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "PASS"
+      },
+      "codes": []
+    },
+    "W10": {
+      "rc": 2,
+      "bundle": "TEAM_99_W10_0e3332b2.zip",
+      "sha256": "0e3332b2cf830feebffd278b2af54d846f7a99e3f9180d4403d9b934c1482855",
+      "status": "ACTION-REQUIRED",
+      "tier": "TIER_65_PI_ASSISTED_REMEDIATION",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL",
+        "G5": "PASS"
+      },
+      "codes": [
+        "RXN_IRC_DISCONNECTED"
+      ]
+    },
+    "W11_H2O": {
+      "rc": 0,
+      "bundle": "TEAM_99_W11_e5ad1ecc.zip",
+      "sha256": "e5ad1eccf68f4c3b3a690d8ed5c47f3f357f3e487adc27c9ee78168feff66963",
+      "status": "PASS",
+      "tier": "TIER_100_AUTONOMOUS_PASS",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "PASS"
+      },
+      "codes": []
+    },
+    "W11_CO2": {
+      "rc": 2,
+      "bundle": "TEAM_99_W11_72a3ea34.zip",
+      "sha256": "72a3ea3468bb6c4558938aab789d6cbad15f2e46c6413f999e0983b225f983cc",
+      "status": "ACTION-REQUIRED",
+      "tier": "TIER_65_PI_ASSISTED_REMEDIATION",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "FAIL",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "PASS"
+      },
+      "codes": [
+        "EXPLODED_FRAGMENT"
+      ]
+    },
+    "W13": {
+      "rc": 0,
+      "bundle": "TEAM_99_W13_bfd2568f.zip",
+      "sha256": "bfd2568f8fe1d6d5aa9da4f760bb94fcf5d0df3d098591f8a19136ace37ee403",
+      "status": "PASS",
+      "tier": "TIER_100_AUTONOMOUS_PASS",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "PASS"
+      },
+      "codes": []
+    }
+  },
+  "negative_4_tests": {
+    "neg1_tampered_sha256": {
+      "rc": 2,
+      "G0": "FAIL",
+      "codes": [
+        "TAMPERED_SHA256"
+      ]
+    },
+    "neg2_copied_xyz": {
+      "rc": 2,
+      "G2": "FAIL",
+      "G5": "FAIL",
+      "codes": [
+        "CONFLICTING_TEAM_ID",
+        "TARGET_CARD_TEAM_MISMATCH",
+        "SUSPECTED_CROSS_GROUP_COPY"
+      ]
+    },
+    "neg3_anion_no_diffuse": {
+      "rc": 2,
+      "G3": "FAIL",
+      "codes": [
+        "NON_DIFFUSE_ANION_BASIS"
+      ]
+    },
+    "neg4_duplicate_sha": {
+      "rc": 2,
+      "G0": "PASS",
+      "G1": "FAIL",
+      "codes": [
+        "DUPLICATE_PILLAR_COMMIT_SHA"
+      ],
+      "all_codes": [
+        "DUPLICATE_PILLAR_COMMIT_SHA"
+      ]
+    }
+  },
+  "pw12_offline_canvas_join": {
+    "status": "PASS",
+    "receipt": {
+      "rows_joined": 4,
+      "teams_matched": 1,
+      "assignment_column": "CHEM312 Weekly Checkpoint (W03)",
+      "output_csv_sha256": "10aa06045177dfeadc31b9f14a2fc3b2ab4a9c871a5f7fe9e399a4403ed3c908",
+      "mean_score": 99.75
+    },
+    "pure_lf_verified": true,
+    "cloud_path_fail_closed": true,
+    "seat_scores": [
+      "100",
+      "100",
+      "100",
+      "99"
+    ],
+    "icmje_sla_verified": [
+      [
+        "C1",
+        168,
+        "RESPONDED_ON_TIME"
+      ],
+      [
+        "C2",
+        240,
+        "PENDING_WITHIN_SLA"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "all_failure_codes": [],
+  "archive_sha256": "bfd2568f8fe1d6d5aa9da4f760bb94fcf5d0df3d098591f8a19136ace37ee403",
+  "bundle_name": "TEAM_99_W13_bfd2568f.zip",
+  "compute_trigger_week": true,
+  "feedback_card_path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\lead\\w13_g0_g5_receipt\\TEAM_99_W13_FEEDBACK.md",
+  "gates": {
+    "G0": {
+      "codes": [],
+      "gate_id": "G0",
+      "messages": [],
+      "metrics": {
+        "archive_bytes": 26423,
+        "archive_sha256": "bfd2568f8fe1d6d5aa9da4f760bb94fcf5d0df3d098591f8a19136ace37ee403",
+        "sidecar_verified": true
+      },
+      "name": "Cryptographic & Bundle Integrity",
+      "status": "PASS"
+    },
+    "G1": {
+      "codes": [],
+      "gate_id": "G1",
+      "messages": [],
+      "metrics": {
+        "actual_element_counts": {
+          "C": 4,
+          "H": 6,
+          "O": 2
+        },
+        "actual_formula": "C4H6O2",
+        "charge": 0,
+        "distinct_pillar_commit_count": 4,
+        "expected_charge": 0,
+        "expected_element_counts": {
+          "C": 4,
+          "H": 6,
+          "O": 2
+        },
+        "expected_multiplicity": 1,
+        "multiplicity": 1,
+        "pillar_count": 4,
+        "seat_l_exemption": false,
+        "seat_l_exemption_authorized": true,
+        "seat_l_exemption_requested": false,
+        "seat_l_signoff": true,
+        "team_forks_declared": false
+      },
+      "name": "Target Identity & Pillar Rotation Provenance",
+      "status": "PASS"
+    },
+    "G2": {
+      "codes": [],
+      "gate_id": "G2",
+      "messages": [],
+      "metrics": {
+        "matched_peer_source": null,
+        "matched_peer_team_id": null,
+        "max_heavy_mst_edge_angstrom": 1.4926494779628448,
+        "max_nearest_heavy_atom_distance_angstrom": 1.4563763193908974,
+        "min_interatomic_distance_angstrom": 1.0821522545095539,
+        "min_peer_rmsd_angstrom": null,
+        "peers_screened_count": 0
+      },
+      "name": "Geometry Sanity & Kabsch-Hungarian Cross-Team Copy Screen",
+      "status": "PASS"
+    },
+    "G3": {
+      "codes": [],
+      "gate_id": "G3",
+      "messages": [],
+      "metrics": {
+        "basis": "rotational_pickett",
+        "charge": 0,
+        "has_diffuse_basis": false,
+        "hessian_calculated": false,
+        "n_imaginary_modes": null
+      },
+      "name": "Diffuse-Anion Basis & Stationary-Point Character",
+      "status": "PASS"
+    },
+    "G4": {
+      "codes": [],
+      "gate_id": "G4",
+      "messages": [],
+      "metrics": {
+        "mode": "non_rxn_mass_balance_verified"
+      },
+      "name": "IRC & Mass-Balance Continuity",
+      "status": "PASS"
+    },
+    "G5": {
+      "codes": [],
+      "gate_id": "G5",
+      "messages": [],
+      "metrics": {
+        "cross_team_copy_flagged": false,
+        "forbidden_binaries_found": [],
+        "non_utf8_binaries_found": [],
+        "pii_member_hits": {},
+        "secret_member_hits": {}
+      },
+      "name": "FERPA/PII, Originality & License Hygiene",
+      "status": "PASS"
+    }
+  },
+  "overall_status": "PASS",
+  "passed": true,
+  "pes_trigger_manifest": {
+    "archive_sha256": "bfd2568f8fe1d6d5aa9da4f760bb94fcf5d0df3d098591f8a19136ace37ee403",
+    "auto_launch_colab": false,
+    "basis": "rotational_pickett",
+    "bundle_name": "TEAM_99_W13_bfd2568f.zip",
+    "charge": 0,
+    "course_id": "CHEM312",
+    "created_at_utc": "2026-12-23T05:03:59Z",
+    "downstream_method_policy": "Canonical CCSD(T)-F12/RI + GPU4PySCF 1.9.0 VPT2/TRIC (Track-A EXIT 408 DLPNO firewall enforced)",
+    "g0_g5_all_passed": true,
+    "method": "SPCAT Watson A-reduction (B0)",
+    "milestone_label": "M4 SPCAT 8-18 GHz TTU Beamtime Dossier & Zenodo SI Candidate",
+    "multiplicity": 1,
+    "pathway_route": "PW-10 -> PW-04 / PW-06 / PW-05",
+    "recommended_gpu_tier": "colab_gpu_t2",
+    "requires_council_and_owner_approval": true,
+    "schema": "cochem.pes-trigger-manifest/1",
+    "solvation": "gas",
+    "solvent_name": null,
+    "target_continuation": "workstation",
+    "team_id": "TEAM_99",
+    "track": "Track_A_FTMW",
+    "week_id": "W13",
+    "workflow_type": "geom_comparison"
+  },
+  "pes_trigger_manifest_path": "D:\\__CoChem\\e2e_chem312test\\ansacs_CoChem-BASE\\CHEM312test\\lead\\w13_g0_g5_receipt\\TEAM_99_W13_PES_TRIGGER_MANIFEST.json",
+  "rubric_tier": "TIER_100_AUTONOMOUS_PASS",
+  "schema": "cochem.weekly-validation-report/1",
+  "team_id": "TEAM_99",
+  "validated_at_utc": "2026-12-23T05:03:59Z",
+  "warnings": [],
+  "week_id": "W13"
+}
